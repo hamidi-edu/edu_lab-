@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>ریاضی اعشاری — بازی تعاملی کسرها و اعداد اعشاری پایه ششم</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --tertiary: #0096cc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fde8e8;
+
+      /* Data & Sticker Palette */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Sticker pastel fills (WCAG AA under --on-surface) */
+      --sticker-pink-bg: #ffe0f2;
+      --sticker-grape-bg: #eee2ff;
+      --sticker-sky-bg: #d9f3ff;
+      --sticker-tangerine-bg: #ffe9d2;
+      --sticker-mint-bg: #d8f8e8;
+
+      /* Semantic */
+      --positive: #158050;
+      --positive-container: #d8f8e8;
+      --warning: #b85800;
+      --warning-container: #ffedd6;
+      --focus: var(--primary);
+
+      /* Fonts (RTL family first) */
+      --font-headline: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-body: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'DM Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (Papercraft / Die-cut Sticker tinted shadows) */
+      --shadow-pink: 0 6px 18px rgb(224 64 160 / 0.20), 0 3px 0 rgb(194 32 127 / 0.14);
+      --shadow-pink-deep: 0 12px 28px rgb(224 64 160 / 0.32), 0 4px 0 rgb(194 32 127 / 0.22);
+      --shadow-grape: 0 6px 18px rgb(124 82 170 / 0.20), 0 3px 0 rgb(124 82 170 / 0.14);
+      --shadow-sky: 0 6px 18px rgb(0 150 204 / 0.20), 0 3px 0 rgb(0 150 204 / 0.14);
+      --shadow-tangerine: 0 6px 18px rgb(217 106 0 / 0.18), 0 3px 0 rgb(217 106 0 / 0.14);
+      --shadow-mint: 0 6px 18px rgb(21 128 80 / 0.18), 0 3px 0 rgb(21 128 80 / 0.14);
+      --shadow-inset-grape: inset 0 2px 6px rgb(124 82 170 / 0.12);
+      --paper-rim: 0 0 0 3px var(--surface-container-low);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Subtle papercraft dot pattern background */
+    .paper-canvas {
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 12% 14%, var(--sticker-pink-bg) 0%, transparent 24%),
+        radial-gradient(circle at 88% 18%, var(--sticker-sky-bg) 0%, transparent 22%),
+        radial-gradient(circle at 82% 82%, var(--sticker-grape-bg) 0%, transparent 26%),
+        radial-gradient(var(--outline-variant) 1.25px, transparent 1.25px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      padding-bottom: var(--space-2xl);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top Papercraft Sticker Header */
+    .top-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border: 3px solid var(--surface-container);
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .title-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--paper-rim), var(--shadow-pink);
+      font-weight: 900;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      transform: rotate(-1deg);
+    }
+
+    .grade-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sticker-sky-bg);
+      color: var(--on-surface);
+      border: 2px solid var(--tertiary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--label-size);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .designer-sticker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sticker-grape-bg);
+      color: var(--on-surface);
+      border: 2px solid var(--secondary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--label-size);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Pill Buttons (Sticker Style) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 800;
+      font-size: var(--body-size);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      line-height: 1.2;
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--paper-rim), var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--paper-rim), var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--paper-rim), var(--shadow-grape);
+    }
+
+    .btn-soft {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+      box-shadow: var(--shadow-grape);
+    }
+    .btn-soft:hover:not(:disabled) {
+      background: var(--sticker-pink-bg);
+      border-color: var(--primary);
+    }
+
+    .btn-positive {
+      background: var(--positive);
+      color: var(--on-primary);
+      box-shadow: var(--paper-rim), var(--shadow-mint);
+    }
+
+    .btn-sound {
+      background: var(--sticker-tangerine-bg);
+      color: var(--on-surface);
+      border: 2px solid var(--data-4);
+      box-shadow: var(--shadow-tangerine);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+    }
+    .btn-sound.muted {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      box-shadow: none;
+    }
+
+    /* Student HUD Bar */
+    .student-hud {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .student-identity {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .class-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 900;
+      box-shadow: var(--paper-rim), var(--shadow-pink);
+    }
+
+    .stats-cluster {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-stars { background: var(--sticker-tangerine-bg); color: var(--on-surface); }
+    .stat-score { background: var(--sticker-mint-bg); color: var(--on-surface); }
+    .stat-streak { background: var(--sticker-pink-bg); color: var(--on-surface); }
+
+    /* Cards (Sticker Slabs) */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      position: relative;
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .card-mint { box-shadow: var(--shadow-mint); }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .display-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .muted-lead {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+
+    /* Login Form & 1-32 Class Grid */
+    .login-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      padding-inline-start: var(--space-sm);
+    }
+
+    .pill-input {
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-weight: 700;
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 4px var(--sticker-pink-bg);
+    }
+
+    .class-picker-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .class-btn {
+      min-height: 48px;
+      min-width: 48px;
+      border-radius: var(--rounded-full);
+      border: 2px solid transparent;
+      font-weight: 900;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--paper-rim);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .class-btn:hover { transform: var(--pop-scale); }
+    .class-btn:active { transform: scale(0.95); }
+
+    .class-btn.c-0 { background: var(--sticker-pink-bg); border-color: var(--primary-container); }
+    .class-btn.c-1 { background: var(--sticker-sky-bg); border-color: var(--tertiary); }
+    .class-btn.c-2 { background: var(--sticker-grape-bg); border-color: var(--secondary); }
+    .class-btn.c-3 { background: var(--sticker-tangerine-bg); border-color: var(--data-4); }
+    .class-btn.c-4 { background: var(--sticker-mint-bg); border-color: var(--positive); }
+
+    .class-btn.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--on-primary);
+      transform: scale(1.1);
+      box-shadow: var(--paper-rim), var(--shadow-pink-deep);
+    }
+
+    .inline-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      font-size: var(--label-size);
+      display: none;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inline-feedback.show { display: inline-flex; }
+    .inline-feedback.error { background: var(--error-container); color: var(--error); }
+    .inline-feedback.success { background: var(--positive-container); color: var(--positive); }
+    .inline-feedback.warning { background: var(--warning-container); color: var(--warning); }
+
+    /* Stage Map Grid */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .stage-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border: 3px solid var(--surface-container);
+      transition: transform var(--dur-short) var(--ease-bounce), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stage-card:hover { transform: var(--lift); }
+    .stage-card.theme-0 { box-shadow: var(--shadow-pink); }
+    .stage-card.theme-1 { box-shadow: var(--shadow-sky); }
+    .stage-card.theme-2 { box-shadow: var(--shadow-grape); }
+    .stage-card.theme-3 { box-shadow: var(--shadow-tangerine); }
+    .stage-card.theme-4 { box-shadow: var(--shadow-mint); }
+    .stage-card.theme-5 { box-shadow: var(--shadow-pink-deep); }
+
+    .stage-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-weight: 800;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .theme-0 .stage-badge { background: var(--sticker-pink-bg); }
+    .theme-1 .stage-badge { background: var(--sticker-sky-bg); }
+    .theme-2 .stage-badge { background: var(--sticker-grape-bg); }
+    .theme-3 .stage-badge { background: var(--sticker-tangerine-bg); }
+    .theme-4 .stage-badge { background: var(--sticker-mint-bg); }
+    .theme-5 .stage-badge { background: var(--primary-container); }
+
+    .stars-row {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .star-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-high);
+      color: var(--outline);
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+    .star-dot.earned {
+      background: var(--warning-container);
+      color: var(--data-4);
+      box-shadow: var(--shadow-tangerine);
+    }
+
+    .stage-desc {
+      color: var(--on-surface-variant);
+      margin: 0;
+      font-size: var(--body-size);
+    }
+
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Interactive Paper Lab */
+    .lab-wrapper {
+      container-type: inline-size;
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    @container (max-width: 680px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .hundred-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 4px;
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      max-width: 340px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-inset-grape);
+    }
+    .grid-cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 6px;
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-bounce);
+    }
+    .grid-cell.filled {
+      background: var(--primary);
+      transform: scale(0.94);
+    }
+
+    .lab-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .denom-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .chip-btn {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce), background-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover { transform: var(--pop-scale); }
+    .chip-btn.active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .lab-readout {
+      background: var(--sticker-sky-bg);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-around;
+      gap: var(--space-md);
+      font-weight: 900;
+      font-size: var(--subhead-size);
+    }
+
+    /* Gameplay Screen */
+    .game-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+      margin-bottom: var(--space-lg);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary);
+      transition: width var(--dur-long) var(--ease-bounce);
+    }
+
+    .tip-banner {
+      background: var(--sticker-grape-bg);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      border-inline-start: 6px solid var(--secondary);
+    }
+
+    .question-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      margin-bottom: var(--space-lg);
+      text-align: center;
+    }
+
+    .question-text {
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .math-stage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-xl);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink);
+      font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+      font-weight: 900;
+      color: var(--on-surface);
+      direction: ltr;
+    }
+
+    /* Crisp stacked fraction styling */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .frac-num {
+      padding: 0 6px 3px 6px;
+      border-bottom: 3px solid var(--on-surface);
+      color: var(--primary);
+    }
+    .frac-den {
+      padding: 3px 6px 0 6px;
+      color: var(--secondary);
+    }
+    .op-sym {
+      color: var(--on-surface-variant);
+      margin: 0 4px;
+    }
+    .dec-num {
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Choice Cards */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .choice-card {
+      min-height: 76px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 3px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-card:hover:not(:disabled) {
+      transform: var(--lift);
+      border-color: var(--primary);
+      background: var(--sticker-pink-bg);
+    }
+    .choice-card.correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      box-shadow: var(--shadow-mint);
+    }
+    .choice-card.wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+
+    /* Interactive Input Area (Fraction or Decimal) */
+    .input-answer-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .fraction-builder {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-xl);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      direction: ltr;
+    }
+    .fraction-builder-bar {
+      width: 120px;
+      height: 4px;
+      border-radius: var(--rounded-full);
+      background: var(--on-surface);
+    }
+    .num-input-box {
+      width: 110px;
+      min-height: 48px;
+      text-align: center;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      font-size: var(--subhead-size);
+      font-weight: 900;
+      color: var(--on-surface);
+      direction: ltr;
+    }
+    .num-input-box:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--sticker-pink-bg);
+    }
+
+    /* Hint & Step-by-Step Solution Box */
+    .hint-drawer {
+      background: var(--warning-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+      font-weight: 700;
+      display: none;
+    }
+    .hint-drawer.show { display: block; }
+
+    .solution-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+      display: none;
+      animation: popIn var(--dur-long) var(--ease-bounce);
+    }
+    .solution-panel.show { display: block; }
+    .solution-panel.is-correct {
+      background: var(--positive-container);
+      border: 3px solid var(--positive);
+    }
+    .solution-panel.is-wrong {
+      background: var(--sticker-pink-bg);
+      border: 3px solid var(--primary);
+    }
+
+    .steps-list {
+      margin: var(--space-md) 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .step-item {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-weight: 700;
+    }
+
+    .step-num-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary);
+      color: var(--on-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: var(--label-size);
+      flex-shrink: 0;
+    }
+
+    /* Stage Summary Screen */
+    .summary-hero {
+      text-align: center;
+      padding: var(--space-xl);
+    }
+    .summary-stars {
+      display: inline-flex;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .big-star {
+      width: 60px;
+      height: 60px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-high);
+      color: var(--outline);
+      font-size: 1.75rem;
+      font-weight: 900;
+    }
+    .big-star.earned {
+      background: var(--warning-container);
+      color: var(--data-4);
+      box-shadow: var(--paper-rim), var(--shadow-tangerine);
+    }
+
+    .footer-credits {
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-md);
+    }
+
+    .hidden { display: none !important; }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .card { padding: var(--space-lg); }
+      .top-header { padding: var(--space-md); }
+      .class-grid { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="paper-canvas">
+    <div class="page-grid">
+
+      <!-- Top Sticker Header -->
+      <header class="top-header">
+        <div class="brand-cluster">
+          <div class="title-sticker">
+            <svg width="30" height="30" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="16" fill="var(--surface-container-low)"/>
+              <path d="M18 4 A14 14 0 0 1 32 18 L18 18 Z" fill="var(--primary-container)"/>
+              <path d="M18 18 L32 18 A14 14 0 0 1 18 32 Z" fill="var(--tertiary)"/>
+              <circle cx="18" cy="18" r="5" fill="var(--secondary)"/>
+            </svg>
+            <span>ریاضی اعشاری</span>
+          </div>
+          <span class="grade-sticker">
+            <i data-lucide="sparkles" aria-hidden="true" style="width:16px;height:16px;"></i>
+            پایه ششم دبستان
+          </span>
+          <span class="designer-sticker">
+            <i data-lucide="palette" aria-hidden="true" style="width:16px;height:16px;"></i>
+            طراح: زهرا علوی
+          </span>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="btn-sound-toggle" class="btn btn-sound muted" onclick="toggleAudio()" aria-pressed="false">
+            <i data-lucide="volume-x" id="sound-icon" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span id="sound-label">موسیقی: خاموش</span>
+          </button>
+          <button type="button" id="btn-switch-student" class="btn btn-soft hidden" onclick="showLoginScreen()">
+            <i data-lucide="user-round-cog" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>تغییر دانش‌آموز</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Student HUD (shown after login) -->
+      <section id="student-hud" class="student-hud hidden" aria-label="اطلاعات دانش‌آموز">
+        <div class="student-identity">
+          <span class="class-badge-pill" id="hud-class-num">۱</span>
+          <div>
+            <div style="font-weight:900; font-size: var(--subhead-size);" id="hud-full-name">دانش‌آموز</div>
+            <div style="font-size: var(--label-size); color: var(--on-surface-variant);" id="hud-subtitle">شماره کلاسی ۱ • پایه ششم</div>
+          </div>
+        </div>
+        <div class="stats-cluster">
+          <span class="stat-pill stat-stars">
+            <i data-lucide="star" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>ستاره‌ها:</span>
+            <strong id="hud-stars">۰</strong> / ۱۸
+          </span>
+          <span class="stat-pill stat-score">
+            <i data-lucide="trophy" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>امتیاز:</span>
+            <strong id="hud-score">۰</strong>
+          </span>
+          <span class="stat-pill stat-streak">
+            <i data-lucide="flame" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span>رکورد زنجیره:</span>
+            <strong id="hud-streak">۰</strong>
+          </span>
+        </div>
+      </section>
+
+      <!-- VIEW 1: Student Login Screen -->
+      <main id="screen-login" class="card">
+        <div class="login-layout">
+          <div>
+            <h1 class="display-title">به دنیای <em>کسرها و اعشار</em> خوش آمدی!</h1>
+            <p class="muted-lead">
+              نام و نام خانوادگی خودت را بنویس، شماره کلاسی‌ات را از بین برچسب‌های رنگی انتخاب کن و ماجراجویی ۶ مرحله‌ای ریاضی ششم را با موسیقی ملایم آغاز کن.
+            </p>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label class="field-label" for="input-first-name">نام دانش‌آموز</label>
+              <input id="input-first-name" class="pill-input" type="text" placeholder="مثلاً: سارا" autocomplete="given-name">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="input-last-name">نام خانوادگی</label>
+              <input id="input-last-name" class="pill-input" type="text" placeholder="مثلاً: محمدی" autocomplete="family-name">
+            </div>
+          </div>
+
+          <div>
+            <div class="class-picker-header">
+              <span class="field-label" style="padding:0;">انتخاب شماره کلاسی (۱ تا ۳۲)</span>
+              <span id="selected-class-tag" class="grade-sticker">شماره کلاسی انتخاب نشده</span>
+            </div>
+            <div id="class-grid" class="class-grid" role="group" aria-label="انتخاب شماره کلاسی از ۱ تا ۳۲"></div>
+          </div>
+
+          <div>
+            <button type="button" class="btn btn-primary" onclick="submitLogin()">
+              <i data-lucide="rocket" aria-hidden="true" style="width:20px;height:20px;"></i>
+              <span>ورود به بازی و شروع مراحل</span>
+            </button>
+            <div id="login-feedback" class="inline-feedback error" role="alert"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- VIEW 2: Stage Hub & Interactive Paper Lab -->
+      <section id="screen-hub" class="hidden" style="display:flex; flex-direction:column; gap: var(--space-xl);">
+
+        <!-- Interactive Paper Lab -->
+        <article class="card card-sky lab-wrapper">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div>
+              <h2 class="section-title">آزمایشگاه کاغذی کسر و اعشار</h2>
+              <p class="muted-lead" style="margin-bottom:0;">کسر را تغییر بده تا روی جدول صدتایی ببینی هر کسر چطور به مخرج ۱۰، ۱۰۰ یا ۱۰۰۰ و عدد اعشاری تبدیل می‌شود!</p>
+            </div>
+            <span class="stage-badge" style="background:var(--sticker-mint-bg);">تمرین دیداری</span>
+          </div>
+
+          <div class="lab-grid">
+            <div>
+              <div id="hundred-grid" class="hundred-grid" aria-label="شبکه صدتایی کسر و اعشار"></div>
+            </div>
+            <div class="lab-controls">
+              <div>
+                <div class="field-label" style="margin-bottom:var(--space-xs);">مخرج کسر را انتخاب کن:</div>
+                <div class="denom-chips" id="lab-denom-chips">
+                  <button type="button" class="chip-btn" onclick="setLabDenom(2)">۲</button>
+                  <button type="button" class="chip-btn active" onclick="setLabDenom(4)">۴</button>
+                  <button type="button" class="chip-btn" onclick="setLabDenom(5)">۵</button>
+                  <button type="button" class="chip-btn" onclick="setLabDenom(8)">۸</button>
+                  <button type="button" class="chip-btn" onclick="setLabDenom(10)">۱۰</button>
+                  <button type="button" class="chip-btn" onclick="setLabDenom(20)">۲۰</button>
+                  <button type="button" class="chip-btn" onclick="setLabDenom(25)">۲۵</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="lab-num-slider">صورت کسر: <strong id="lab-num-label">3</strong></label>
+                <div style="display:flex; align-items:center; gap:var(--space-sm); margin-top:var(--space-xs);">
+                  <button type="button" class="btn btn-soft" style="min-height:44px; padding:var(--space-xs) var(--space-md);" onclick="stepLabNum(-1)" aria-label="کاهش صورت">-</button>
+                  <input id="lab-num-slider" type="range" min="1" max="4" value="3" oninput="setLabNum(this.value)" style="flex:1; accent-color:var(--primary);">
+                  <button type="button" class="btn btn-soft" style="min-height:44px; padding:var(--space-xs) var(--space-md);" onclick="stepLabNum(1)" aria-label="افزایش صورت">+</button>
+                </div>
+              </div>
+
+              <div class="lab-readout" id="lab-readout" aria-live="polite"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Stages Map -->
+        <div>
+          <h2 class="section-title">مراحل چالش‌برانگیز بازی</h2>
+          <p class="muted-lead">هر مرحله ۵ سوال متنوع، نکته آموزشی و راه‌حل گام‌به‌گام دارد. با دقت پاسخ بده تا ۳ ستاره بگیری!</p>
+          <div id="stage-grid" class="stage-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: Active Gameplay Screen -->
+      <section id="screen-game" class="card hidden">
+        <div class="game-topbar">
+          <button type="button" class="btn btn-soft" onclick="backToHub()">
+            <i data-lucide="arrow-right" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>بازگشت به نقشه مراحل</span>
+          </button>
+          <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <span class="stage-badge" id="game-stage-badge" style="background:var(--sticker-pink-bg);">مرحله ۱</span>
+            <span class="stat-pill stat-stars" id="game-q-counter">سوال ۱ از ۵</span>
+          </div>
+        </div>
+
+        <div class="progress-track" aria-label="پیشرفت مرحله">
+          <div id="game-progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="tip-banner">
+          <i data-lucide="lightbulb" aria-hidden="true" style="width:24px;height:24px; color:var(--secondary); flex-shrink:0;"></i>
+          <div>
+            <div style="font-weight:900; margin-bottom:2px;">نکته آموزشی مرحله</div>
+            <div id="game-stage-tip" style="color:var(--on-surface-variant); font-size:var(--body-size);"></div>
+          </div>
+        </div>
+
+        <div class="question-box">
+          <p class="question-text" id="game-question-prompt"></p>
+          <div class="math-stage" id="game-math-expr"></div>
+        </div>
+
+        <!-- Choice Mode -->
+        <div id="mode-choice" class="choices-grid hidden"></div>
+
+        <!-- Fraction Input Mode -->
+        <div id="mode-fraction-input" class="input-answer-panel hidden">
+          <div class="fraction-builder">
+            <label class="field-label" for="ans-frac-num">صورت کسر</label>
+            <input id="ans-frac-num" class="num-input-box" type="number" inputmode="numeric" placeholder="؟">
+            <div class="fraction-builder-bar"></div>
+            <input id="ans-frac-den" class="num-input-box" type="number" inputmode="numeric" placeholder="؟">
+            <label class="field-label" for="ans-frac-den">مخرج کسر</label>
+          </div>
+          <button type="button" id="btn-submit-frac" class="btn btn-primary" onclick="submitFractionAnswer()">
+            <i data-lucide="check" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>بررسی پاسخ کسری</span>
+          </button>
+        </div>
+
+        <!-- Decimal Input Mode -->
+        <div id="mode-decimal-input" class="input-answer-panel hidden">
+          <div class="field-group" style="align-items:center;">
+            <label class="field-label" for="ans-dec-val">عدد اعشاری را بنویس (با نقطه مثل 0.75)</label>
+            <input id="ans-dec-val" class="pill-input" style="max-width:220px; text-align:center; direction:ltr; font-weight:900; font-size:var(--subhead-size);" type="text" inputmode="decimal" placeholder="0.00">
+          </div>
+          <button type="button" id="btn-submit-dec" class="btn btn-primary" onclick="submitDecimalAnswer()">
+            <i data-lucide="check" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>بررسی پاسخ اعشاری</span>
+          </button>
+        </div>
+
+        <div id="input-diagnostic" class="inline-feedback warning" style="margin-bottom:var(--space-md);"></div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-sm);">
+          <button type="button" id="btn-hint" class="btn btn-soft" onclick="toggleHint()">
+            <i data-lucide="help-circle" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>نمایش راهنمای سوال</span>
+          </button>
+        </div>
+
+        <div id="hint-drawer" class="hint-drawer"></div>
+
+        <!-- Step-by-step Solution -->
+        <div id="solution-panel" class="solution-panel" aria-live="polite">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3 class="section-title" id="solution-verdict" style="margin:0;"></h3>
+            <span class="stage-badge" style="background:var(--surface-container-low);">راه‌حل گام‌به‌گام</span>
+          </div>
+          <ul id="solution-steps" class="steps-list"></ul>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" id="btn-next-question" class="btn btn-primary" onclick="nextQuestion()">
+              <span>سوال بعدی</span>
+              <i data-lucide="arrow-left" aria-hidden="true" style="width:18px;height:18px;"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: Stage Summary Screen -->
+      <section id="screen-summary" class="card card-mint summary-hero hidden">
+        <h2 class="display-title" id="summary-title">آفرین قهرمان!</h2>
+        <p class="muted-lead" id="summary-subtitle" style="margin:0 auto var(--space-md) auto;"></p>
+
+        <div class="summary-stars" id="summary-stars"></div>
+
+        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:var(--space-md); margin:var(--space-lg) 0;">
+          <span class="stat-pill stat-score" id="summary-correct-pill">پاسخ درست: ۵ از ۵</span>
+          <span class="stat-pill stat-stars" id="summary-points-pill">امتیاز کسب‌شده: +۱۵۰</span>
+        </div>
+
+        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:var(--space-md);">
+          <button type="button" class="btn btn-primary" onclick="replayCurrentStage()">
+            <i data-lucide="rotate-ccw" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>تکرار این مرحله</span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="backToHub()">
+            <i data-lucide="map" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span>بازگشت به نقشه مراحل</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer-credits">
+        <span>ریاضی اعشاری — پایه ششم دبستان • طراحی و ساخت: <strong>زهرا علوی</strong> • منابع آموزشی: مجله فرادرس، کپسول آموزشی گاما، مدارس سلام</span>
+      </footer>
+
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. PERSIAN DIGITS & MATH RENDERING HELPERS
+    // =========================================================================
+    const PERSIAN_DIGITS = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+
+    function toPersianDigits(val) {
+      return String(val).replace(/\d/g, function(d) {
+        return PERSIAN_DIGITS[Number(d)];
+      });
+    }
+
+    function normalizeLatinNumberStr(str) {
+      if (!str) return ``;
+      const fa = `۰۱۲۳۴۵۶۷۸۹`;
+      const ar = `٠١٢٣٤٥٦٧٨٩`;
+      let out = String(str).trim().replace(/[,،\s]/g, ``).replace(/\//g, `.`);
+      for (let i = 0; i < 10; i++) {
+        out = out.split(fa[i]).join(String(i)).split(ar[i]).join(String(i));
+      }
+      return out;
+    }
+
+    function fracHTML(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+
+    function mathHTML(tokens) {
+      return tokens.map(function(t) {
+        if (t.type === `frac`) return fracHTML(t.n, t.d);
+        if (t.type === `dec`) return `<span class="dec-num">${t.v}</span>`;
+        if (t.type === `op`) return `<span class="op-sym">${t.v}</span>`;
+        return `<span>${t.v}</span>`;
+      }).join(``);
+    }
+
+    function gcd(a, b) {
+      let x = Math.abs(a);
+      let y = Math.abs(b);
+      while (y !== 0) {
+        const t = y;
+        y = x % y;
+        x = t;
+      }
+      return x || 1;
+    }
+
+    // =========================================================================
+    // 2. SOFT WEB AUDIO BACKGROUND MUSIC & SOUND EFFECTS
+    // =========================================================================
+    let audioCtx = null;
+    let isAudioOn = false;
+    let musicIntervalId = null;
+    let musicStepIdx = 0;
+
+    // Gentle C-major pentatonic marimba loop (Hz)
+    const MELODY_NOTES = [523.25, 659.25, 587.33, 783.99, 659.25, 880.00, 783.99, 587.33];
+    const BASS_NOTES = [261.63, 0, 196.00, 0, 220.00, 0, 174.61, 0];
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioClass) {
+          audioCtx = new AudioClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === `suspended`) {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSoftTone(freq, duration, volume, type) {
+      if (!isAudioOn) return;
+      const ctx = ensureAudioCtx();
+      if (!ctx || !freq) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || `sine`;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.03);
+    }
+
+    function startBackgroundMusic() {
+      if (musicIntervalId) return;
+      ensureAudioCtx();
+      musicIntervalId = setInterval(function() {
+        if (!isAudioOn) return;
+        const note = MELODY_NOTES[musicStepIdx % MELODY_NOTES.length];
+        const bass = BASS_NOTES[musicStepIdx % BASS_NOTES.length];
+        playSoftTone(note, 0.45, 0.035, `sine`);
+        if (bass > 0) {
+          playSoftTone(bass, 0.75, 0.022, `triangle`);
+        }
+        musicStepIdx++;
+      }, 680);
+    }
+
+    function stopBackgroundMusic() {
+      if (musicIntervalId) {
+        clearInterval(musicIntervalId);
+        musicIntervalId = null;
+      }
+    }
+
+    function playSfx(kind) {
+      if (!isAudioOn) return;
+      if (kind === `click`) {
+        playSoftTone(660, 0.08, 0.04, `sine`);
+      } else if (kind === `correct`) {
+        playSoftTone(523.25, 0.14, 0.06, `triangle`);
+        setTimeout(function() { playSoftTone(659.25, 0.14, 0.06, `triangle`); }, 90);
+        setTimeout(function() { playSoftTone(783.99, 0.28, 0.07, `triangle`); }, 180);
+      } else if (kind === `wrong`) {
+        playSoftTone(260, 0.18, 0.05, `sine`);
+        setTimeout(function() { playSoftTone(210, 0.25, 0.05, `sine`); }, 130);
+      } else if (kind === `win`) {
+        [523.25, 659.25, 783.99, 1046.5].forEach(function(f, idx) {
+          setTimeout(function() { playSoftTone(f, 0.26, 0.065, `triangle`); }, idx * 110);
+        });
+      }
+    }
+
+    function updateSoundButtonUI() {
+      const btn = document.getElementById(`btn-sound-toggle`);
+      const label = document.getElementById(`sound-label`);
+      const icon = document.getElementById(`sound-icon`);
+      if (!btn || !label) return;
+      btn.setAttribute(`aria-pressed`, isAudioOn ? `true` : `false`);
+      if (isAudioOn) {
+        btn.classList.remove(`muted`);
+        label.textContent = `موسیقی: روشن`;
+        if (icon) icon.setAttribute(`data-lucide`, `volume-2`);
+      } else {
+        btn.classList.add(`muted`);
+        label.textContent = `موسیقی: خاموش`;
+        if (icon) icon.setAttribute(`data-lucide`, `volume-x`);
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleAudio() {
+      isAudioOn = !isAudioOn;
+      if (isAudioOn) {
+        ensureAudioCtx();
+        startBackgroundMusic();
+        playSfx(`click`);
+      } else {
+        stopBackgroundMusic();
+      }
+      updateSoundButtonUI();
+      persistState();
+    }
+
+    // =========================================================================
+    // 3. CURRICULUM STAGES & CURATED CHALLENGING QUESTIONS
+    // =========================================================================
+    const STAGES = [
+      {
+        id: `dec_to_frac`,
+        title: `مرحله ۱: شکارچی اعشار`,
+        subtitle: `تبدیل اعداد اعشاری به کسر ساده شده`,
+        badge: `اعشار ← کسر`,
+        tip: `عدد اعشاری را بدون ممیز در صورت کسر بنویس. در مخرج عدد ۱ بگذار و به تعداد ارقام سمت راست ممیز جلوی آن صفر قرار بده؛ در پایان کسر را ساده کن!`,
+        questions: [
+          {
+            mode: `choice`,
+            prompt: `عدد اعشاری زیر برابر با کدام کسر ساده شده است؟`,
+            expr: [{ type: `dec`, v: `0.75` }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: fracHTML(3, 4), correct: true },
+              { id: `b`, html: fracHTML(7, 5), correct: false },
+              { id: `c`, html: fracHTML(1, 4), correct: false },
+              { id: `d`, html: fracHTML(3, 5), correct: false }
+            ],
+            hint: `دو رقم بعد از ممیز داریم، پس مخرج ۱۰۰ می‌شود. حالا ۷۵ و ۱۰۰ را بر ۲۵ تقسیم کن.`,
+            steps: [
+              `بدون ممیز صورت را می‌نویسیم و چون ۲ رقم اعشار داریم مخرج ۱۰۰ می‌شود: <bdi dir="ltr">${fracHTML(75, 100)}</bdi>`,
+              `صورت و مخرج را بر ۲۵ ساده می‌کنیم: <bdi dir="ltr">75 ÷ 25 = 3</bdi> و <bdi dir="ltr">100 ÷ 25 = 4</bdi>`,
+              `پاسخ نهایی: <bdi dir="ltr">${fracHTML(3, 4)}</bdi>`
+            ]
+          },
+          {
+            mode: `fraction`,
+            prompt: `عدد اعشاری زیر را به ساده‌ترین کسر تبدیل کن:`,
+            expr: [{ type: `dec`, v: `0.4` }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            answerNum: 2,
+            answerDen: 5,
+            hint: `یک رقم اعشار داریم پس مخرج ۱۰ است؛ بعد صورت و مخرج را بر ۲ ساده کن.`,
+            steps: [
+              `ابتدا به کسر دهدهی تبدیل می‌کنیم: <bdi dir="ltr">${fracHTML(4, 10)}</bdi>`,
+              `صورت و مخرج را بر ۲ تقسیم (ساده) می‌کنیم: <bdi dir="ltr">${fracHTML(2, 5)}</bdi>`
+            ]
+          },
+          {
+            mode: `choice`,
+            prompt: `کدام کسر با عدد اعشاری زیر برابر است؟`,
+            expr: [{ type: `dec`, v: `0.125` }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: fracHTML(1, 5), correct: false },
+              { id: `b`, html: fracHTML(1, 8), correct: true },
+              { id: `c`, html: fracHTML(3, 8), correct: false },
+              { id: `d`, html: fracHTML(1, 4), correct: false }
+            ],
+            hint: `۳ رقم اعشار داریم پس مخرج ۱۰۰۰ است. آیا ۱۲۵ به ۱۰۰۰ بخش‌پذیر است؟`,
+            steps: [
+              `سه رقم اعشار داریم، پس مخرج ۱۰۰۰ می‌شود: <bdi dir="ltr">${fracHTML(125, 1000)}</bdi>`,
+              `می‌دانیم <bdi dir="ltr">8 × 125 = 1000</bdi>؛ با تقسیم بر ۱۲۵ حاصل می‌شود: <bdi dir="ltr">${fracHTML(1, 8)}</bdi>`
+            ]
+          },
+          {
+            mode: `fraction`,
+            prompt: `عدد اعشاری زیر را به ساده‌ترین شکل کسری بنویس:`,
+            expr: [{ type: `dec`, v: `0.35` }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            answerNum: 7,
+            answerDen: 20,
+            hint: `ابتدا ۳۵ صدم را بنویس و سپس صورت و مخرج را بر ۵ ساده کن.`,
+            steps: [
+              `عدد اعشاری را با مخرج ۱۰۰ می‌نویسیم: <bdi dir="ltr">${fracHTML(35, 100)}</bdi>`,
+              `هر دو را بر ۵ تقسیم می‌کنیم: <bdi dir="ltr">35 ÷ 5 = 7</bdi> و <bdi dir="ltr">100 ÷ 5 = 20</bdi> ← <bdi dir="ltr">${fracHTML(7, 20)}</bdi>`
+            ]
+          },
+          {
+            mode: `choice`,
+            prompt: `چالش! عدد بزرگ‌تر از واحد زیر به صورت کسر ساده شده کدام است؟`,
+            expr: [{ type: `dec`, v: `1.25` }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: fracHTML(5, 4), correct: true },
+              { id: `b`, html: fracHTML(6, 5), correct: false },
+              { id: `c`, html: fracHTML(4, 5), correct: false },
+              { id: `d`, html: fracHTML(9, 4), correct: false }
+            ],
+            hint: `کل عدد بدون ممیز ۱۲۵ است و مخرج ۱۰۰؛ حالا بر ۲۵ ساده کن.`,
+            steps: [
+              `صورت ۱۲۵ و مخرج ۱۰۰: <bdi dir="ltr">${fracHTML(125, 100)}</bdi>`,
+              `تقسیم صورت و مخرج بر ۲۵: <bdi dir="ltr">125 ÷ 25 = 5</bdi> و <bdi dir="ltr">100 ÷ 25 = 4</bdi> ← <bdi dir="ltr">${fracHTML(5, 4)}</bdi>`
+            ]
+          }
+        ]
+      },
+      {
+        id: `frac_to_dec`,
+        title: `مرحله ۲: جادوگر مخرج‌ها`,
+        subtitle: `تبدیل کسرها به اعداد اعشاری با قدرت ۱۰`,
+        badge: `کسر ← اعشار`,
+        tip: `اگر مخرج ۱۰، ۱۰۰ یا ۱۰۰۰ باشد به تعداد صفرها از راست ممیز می‌زنیم. اگر مخرج ۲، ۴، ۵ یا ۸ باشد با ضرب در ۵، ۲۵، ۲ یا ۱۲۵ مخرج را به ۱۰، ۱۰۰ یا ۱۰۰۰ می‌رسانیم!`,
+        questions: [
+          {
+            mode: `choice`,
+            prompt: `کسر زیر برابر با کدام عدد اعشاری است؟`,
+            expr: [{ type: `frac`, n: 2, d: 5 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: `<bdi dir="ltr">0.25</bdi>`, correct: false },
+              { id: `b`, html: `<bdi dir="ltr">0.4</bdi>`, correct: true },
+              { id: `c`, html: `<bdi dir="ltr">0.2</bdi>`, correct: false },
+              { id: `d`, html: `<bdi dir="ltr">0.5</bdi>`, correct: false }
+            ],
+            hint: `برای تبدیل مخرج ۵ به ۱۰، صورت و مخرج را در ۲ ضرب کن.`,
+            steps: [
+              `صورت و مخرج را در ۲ ضرب می‌کنیم: <bdi dir="ltr">${fracHTML(2, 5)} = ${fracHTML(4, 10)}</bdi>`,
+              `مخرج ۱۰ یک صفر دارد پس یک رقم اعشار می‌زنیم: <bdi dir="ltr">0.4</bdi>`
+            ]
+          },
+          {
+            mode: `choice`,
+            prompt: `برای تبدیل کسر زیر به اعشار، مخرج را به ۱۰۰ می‌رسانیم. حاصل اعشاری کدام است؟`,
+            expr: [{ type: `frac`, n: 3, d: 4 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: `<bdi dir="ltr">0.34</bdi>`, correct: false },
+              { id: `b`, html: `<bdi dir="ltr">0.75</bdi>`, correct: true },
+              { id: `c`, html: `<bdi dir="ltr">0.65</bdi>`, correct: false },
+              { id: `d`, html: `<bdi dir="ltr">0.43</bdi>`, correct: false }
+            ],
+            hint: `مخرج ۴ را در ۲۵ ضرب کن تا ۱۰۰ شود.`,
+            steps: [
+              `صورت و مخرج را در ۲۵ ضرب می‌کنیم: <bdi dir="ltr">${fracHTML(3, 4)} = ${fracHTML(75, 100)}</bdi>`,
+              `دو رقم از راست ممیز می‌زنیم: <bdi dir="ltr">0.75</bdi>`
+            ]
+          },
+          {
+            mode: `decimal`,
+            prompt: `دقت کن! کسر زیر را به عدد اعشاری بنویس:`,
+            expr: [{ type: `frac`, n: 47, d: 1000 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            answerDec: 0.047,
+            trapDec: 0.47,
+            trapMsg: `دقت کن! مخرج ۱۰۰۰ سه صفر دارد ولی ۴۷ دو رقم است؛ پس یک صفر بعد از ممیز لازم است!`,
+            hint: `مخرج ۱۰۰۰ یعنی باید ۳ رقم سمت راست ممیز داشته باشیم.`,
+            steps: [
+              `صورت ۴۷ فقط ۲ رقم دارد، اما مخرج ۱۰۰۰ سه صفر دارد.`,
+              `برای تکمیل ۳ رقم اعشار، یک صفر قبل از ۴۷ می‌گذاریم: <bdi dir="ltr">0.047</bdi>`
+            ]
+          },
+          {
+            mode: `choice`,
+            prompt: `کسر زیر به صورت عدد اعشاری کدام است؟`,
+            expr: [{ type: `frac`, n: 5, d: 8 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: `<bdi dir="ltr">0.58</bdi>`, correct: false },
+              { id: `b`, html: `<bdi dir="ltr">0.625</bdi>`, correct: true },
+              { id: `c`, html: `<bdi dir="ltr">0.375</bdi>`, correct: false },
+              { id: `d`, html: `<bdi dir="ltr">0.75</bdi>`, correct: false }
+            ],
+            hint: `مخرج ۸ را در ۱۲۵ ضرب کن تا به ۱۰۰۰ برسد.`,
+            steps: [
+              `صورت و مخرج را در ۱۲۵ ضرب می‌کنیم: <bdi dir="ltr">5 × 125 = 625</bdi> و <bdi dir="ltr">8 × 125 = 1000</bdi>`,
+              `کسر <bdi dir="ltr">${fracHTML(625, 1000)}</bdi> برابر با <bdi dir="ltr">0.625</bdi> است.`
+            ]
+          },
+          {
+            mode: `decimal`,
+            prompt: `چالش! کسر زیر را با رساندن مخرج به ۱۰۰ به اعشار تبدیل کن:`,
+            expr: [{ type: `frac`, n: 7, d: 20 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            answerDec: 0.35,
+            hint: `۲۰ ضربدر ۵ می‌شود ۱۰۰؛ پس ۷ را هم در ۵ ضرب کن!`,
+            steps: [
+              `صورت و مخرج را در ۵ ضرب می‌کنیم: <bdi dir="ltr">${fracHTML(7, 20)} = ${fracHTML(35, 100)}</bdi>`,
+              `دو رقم از راست ممیز می‌زنیم: <bdi dir="ltr">0.35</bdi>`
+            ]
+          }
+        ]
+      },
+      {
+        id: `add_sub`,
+        title: `مرحله ۳: پل جمع و تفریق`,
+        subtitle: `جمع و تفریق ترکیبی کسرها و اعداد اعشاری`,
+        badge: `جمع و تفریق`,
+        tip: `برای جمع یا تفریق کسر و اعشار دو راه داری: یا همه را به کسر با مخرج مشترک تبدیل کن، یا کسرها را اعشاری کرده و با ردیف کردن ممیز جمع و تفریق کن!`,
+        questions: [
+          {
+            mode: `choice`,
+            prompt: `حاصل عبارت زیر به صورت عدد اعشاری کدام است؟`,
+            expr: [{ type: `dec`, v: `0.5` }, { type: `op`, v: `+` }, { type: `frac`, n: 1, d: 4 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: `<bdi dir="ltr">0.64</bdi>`, correct: false },
+              { id: `b`, html: `<bdi dir="ltr">0.75</bdi>`, correct: true },
+              { id: `c`, html: `<bdi dir="ltr">0.8</bdi>`, correct: false },
+              { id: `d`, html: `<bdi dir="ltr">0.54</bdi>`, correct: false }
+            ],
+            hint: `یک‌چهارم برابر با ۰.۲۵ است؛ حالا با ۰.۵ جمع کن.`,
+            steps: [
+              `کسر <bdi dir="ltr">${fracHTML(1, 4)}</bdi> را به اعشار تبدیل می‌کنیم: <bdi dir="ltr">${fracHTML(25, 100)} = 0.25</bdi>`,
+              `ممیزها را زیر هم مرتب کرده و جمع می‌کنیم: <bdi dir="ltr">0.50 + 0.25 = 0.75</bdi>`
+            ]
+          },
+          {
+            mode: `decimal`,
+            prompt: `حاصل جمع زیر را به صورت عدد اعشاری بنویس:`,
+            expr: [{ type: `frac`, n: 3, d: 5 }, { type: `op`, v: `+` }, { type: `dec`, v: `0.25` }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            answerDec: 0.85,
+            hint: `ابتدا سه‌پنجم را به اعشار (۰.۶) تبدیل کن و با ۰.۲۵ جمع ببند.`,
+            steps: [
+              `کسر <bdi dir="ltr">${fracHTML(3, 5)} = ${fracHTML(6, 10)} = 0.6</bdi>`,
+              `جمع دو عدد اعشاری: <bdi dir="ltr">0.60 + 0.25 = 0.85</bdi>`
+            ]
+          },
+          {
+            mode: `choice`,
+            prompt: `حاصل تفریق زیر به صورت عدد اعشاری کدام است؟`,
+            expr: [{ type: `dec`, v: `1.2` }, { type: `op`, v: `-` }, { type: `frac`, n: 3, d: 4 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: `<bdi dir="ltr">0.55</bdi>`, correct: false },
+              { id: `b`, html: `<bdi dir="ltr">0.35</bdi>`, correct: false },
+              { id: `c`, html: `<bdi dir="ltr">0.45</bdi>`, correct: true },
+              { id: `d`, html: `<bdi dir="ltr">0.65</bdi>`, correct: false }
+            ],
+            hint: `به جای ۱.۲ بنویس ۱.۲۰ و سه‌چهارم را ۰.۷۵ بگیر.`,
+            steps: [
+              `کسر <bdi dir="ltr">${fracHTML(3, 4)} = 0.75</bdi>`,
+              `تفریق اعشاری: <bdi dir="ltr">1.20 - 0.75 = 0.45</bdi>`
+            ]
+          },
+          {
+            mode: `fraction`,
+            prompt: `این بار با روش کسری حل کن! حاصل به ساده‌ترین کسر چیست؟`,
+            expr: [{ type: `dec`, v: `0.3` }, { type: `op`, v: `+` }, { type: `frac`, n: 2, d: 5 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            answerNum: 7,
+            answerDen: 10,
+            hint: `۰.۳ می‌شود ۳ دهم و د‌وپنجم با مخرج ۱۰ می‌شود ۴ دهم.`,
+            steps: [
+              `اعشار را به کسر تبدیل می‌کنیم: <bdi dir="ltr">0.3 = ${fracHTML(3, 10)}</bdi>`,
+              `مخرج مشترک ۱۰ می‌گیریم: <bdi dir="ltr">${fracHTML(2, 5)} = ${fracHTML(4, 10)}</bdi>`,
+              `جمع صورت‌ها: <bdi dir="ltr">${fracHTML(3, 10)} + ${fracHTML(4, 10)} = ${fracHTML(7, 10)}</bdi>`
+            ]
+          },
+          {
+            mode: `choice`,
+            prompt: `چالش! حاصل عبارت پرانتزدار زیر کدام است؟`,
+            expr: [{ type: `dec`, v: `2.5` }, { type: `op`, v: `- (` }, { type: `frac`, n: 3, d: 4 }, { type: `op`, v: `+` }, { type: `dec`, v: `0.25` }, { type: `op`, v: `) = ?` }],
+            choices: [
+              { id: `a`, html: `<bdi dir="ltr">1.25</bdi>`, correct: false },
+              { id: `b`, html: `<bdi dir="ltr">1.5</bdi>`, correct: true },
+              { id: `c`, html: `<bdi dir="ltr">1.75</bdi>`, correct: false },
+              { id: `d`, html: `<bdi dir="ltr">2</bdi>`, correct: false }
+            ],
+            hint: `ابتدا داخل پرانتز را حساب کن: ۰.۷۵ به علاوه ۰.۲۵ چند می‌شود؟`,
+            steps: [
+              `داخل پرانتز: <bdi dir="ltr">${fracHTML(3, 4)} + 0.25 = 0.75 + 0.25 = 1</bdi>`,
+              `تفریق نهایی: <bdi dir="ltr">2.5 - 1 = 1.5</bdi>`
+            ]
+          }
+        ]
+      },
+      {
+        id: `mult`,
+        title: `مرحله ۴: چرخ‌دنده ضرب`,
+        subtitle: `تبدیل به کسر، ضرب صورت‌ها و مخرج‌ها و ساده‌سازی`,
+        badge: `ضرب کسر و اعشار`,
+        tip: `برای ضرب کسر و اعشار، ابتدا عدد اعشاری را به کسر تبدیل کن؛ سپس صورت در صورت و مخرج در مخرج را ضرب کرده و کسر را ساده کن.`,
+        questions: [
+          {
+            mode: `choice`,
+            prompt: `حاصل ضرب زیر پس از ساده‌سازی کدام است؟`,
+            expr: [{ type: `dec`, v: `0.6` }, { type: `op`, v: `×` }, { type: `frac`, n: 5, d: 9 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: fracHTML(1, 3), correct: true },
+              { id: `b`, html: fracHTML(2, 3), correct: false },
+              { id: `c`, html: fracHTML(5, 9), correct: false },
+              { id: `d`, html: fracHTML(1, 2), correct: false }
+            ],
+            hint: `۰.۶ را به ۶ دهم تبدیل کن، ضرب را بنویس و بعد ۳۰ نودم را ساده کن.`,
+            steps: [
+              `اعشار را به کسر تبدیل می‌کنیم: <bdi dir="ltr">0.6 = ${fracHTML(6, 10)}</bdi>`,
+              `صورت در صورت و مخرج در مخرج: <bdi dir="ltr">${fracHTML(6, 10)} × ${fracHTML(5, 9)} = ${fracHTML(30, 90)}</bdi>`,
+              `صورت و مخرج را بر ۳۰ ساده می‌کنیم: <bdi dir="ltr">${fracHTML(1, 3)}</bdi>`
+            ]
+          },
+          {
+            mode: `fraction`,
+            prompt: `حاصل ضرب زیر را به ساده‌ترین شکل کسری بنویس:`,
+            expr: [{ type: `dec`, v: `0.5` }, { type: `op`, v: `×` }, { type: `frac`, n: 2, d: 3 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            answerNum: 1,
+            answerDen: 3,
+            hint: `۰.۵ همان یک‌دوم است؛ عدد ۲ در صورت و مخرج با هم ساده می‌شوند!`,
+            steps: [
+              `تبدیل اعشار به کسر: <bdi dir="ltr">0.5 = ${fracHTML(5, 10)} = ${fracHTML(1, 2)}</bdi>`,
+              `ضرب دو کسر: <bdi dir="ltr">${fracHTML(1, 2)} × ${fracHTML(2, 3)} = ${fracHTML(2, 6)}</bdi>`,
+              `با تقسیم بر ۲ ساده می‌کنیم: <bdi dir="ltr">${fracHTML(1, 3)}</bdi>`
+            ]
+          },
+          {
+            mode: `choice`,
+            prompt: `حاصل ضرب زیر کدام کسر ساده شده است؟`,
+            expr: [{ type: `dec`, v: `0.25` }, { type: `op`, v: `×` }, { type: `frac`, n: 4, d: 5 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: fracHTML(2, 5), correct: false },
+              { id: `b`, html: fracHTML(1, 5), correct: true },
+              { id: `c`, html: fracHTML(1, 4), correct: false },
+              { id: `d`, html: fracHTML(4, 25), correct: false }
+            ],
+            hint: `۰.۲۵ برابر با یک‌چهارم است؛ ۴ در مخرج با ۴ در صورت ساده می‌شود.`,
+            steps: [
+              `تبدیل به کسر: <bdi dir="ltr">0.25 = ${fracHTML(25, 100)} = ${fracHTML(1, 4)}</bdi>`,
+              `ضرب و ساده‌سازی: <bdi dir="ltr">${fracHTML(1, 4)} × ${fracHTML(4, 5)} = ${fracHTML(4, 20)} = ${fracHTML(1, 5)}</bdi>`
+            ]
+          },
+          {
+            mode: `decimal`,
+            prompt: `حاصل ضرب زیر را به صورت عدد اعشاری بنویس:`,
+            expr: [{ type: `dec`, v: `0.8` }, { type: `op`, v: `×` }, { type: `frac`, n: 3, d: 4 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            answerDec: 0.6,
+            hint: `۰.۸ همان چهارپنجم است؛ حاصل ضرب سه‌پنجم می‌شود که به اعشار برابر با ۰.۶ است.`,
+            steps: [
+              `تبدیل به کسر: <bdi dir="ltr">0.8 = ${fracHTML(8, 10)} = ${fracHTML(4, 5)}</bdi>`,
+              `ضرب دو کسر: <bdi dir="ltr">${fracHTML(4, 5)} × ${fracHTML(3, 4)} = ${fracHTML(12, 20)} = ${fracHTML(3, 5)}</bdi>`,
+              `تبدیل کسر به اعشار: <bdi dir="ltr">${fracHTML(3, 5)} = ${fracHTML(6, 10)} = 0.6</bdi>`
+            ]
+          },
+          {
+            mode: `choice`,
+            prompt: `چالش! حاصل ضرب زیر کدام است؟`,
+            expr: [{ type: `dec`, v: `1.5` }, { type: `op`, v: `×` }, { type: `frac`, n: 2, d: 9 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: fracHTML(1, 3), correct: true },
+              { id: `b`, html: fracHTML(2, 3), correct: false },
+              { id: `c`, html: fracHTML(1, 9), correct: false },
+              { id: `d`, html: fracHTML(5, 9), correct: false }
+            ],
+            hint: `۱.۵ برابر با پانزده دهم یا سه‌دوم است.`,
+            steps: [
+              `تبدیل اعشار به کسر: <bdi dir="ltr">1.5 = ${fracHTML(15, 10)} = ${fracHTML(3, 2)}</bdi>`,
+              `ضرب کسرها: <bdi dir="ltr">${fracHTML(3, 2)} × ${fracHTML(2, 9)} = ${fracHTML(6, 18)}</bdi>`,
+              `تقسیم بر ۶ برای ساده‌سازی: <bdi dir="ltr">${fracHTML(1, 3)}</bdi>`
+            ]
+          }
+        ]
+      },
+      {
+        id: `div`,
+        title: `مرحله ۵: معمای معکوس`,
+        subtitle: `تقسیم کسرها و اعشار با ضرب در معکوس کسر دوم`,
+        badge: `تقسیم کسر و اعشار`,
+        tip: `ابتدا اعداد اعشاری را به کسر تبدیل کن؛ سپس کسر اول را خودش بنویس، تقسیم را به ضرب تبدیل کن و کسر دوم را معکوس (برعکس) کن!`,
+        questions: [
+          {
+            mode: `choice`,
+            prompt: `حاصل تقسیم زیر کدام است؟`,
+            expr: [{ type: `frac`, n: 3, d: 4 }, { type: `op`, v: `÷` }, { type: `dec`, v: `0.25` }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: `<bdi dir="ltr">3</bdi>`, correct: true },
+              { id: `b`, html: `<bdi dir="ltr">4</bdi>`, correct: false },
+              { id: `c`, html: fracHTML(3, 16), correct: false },
+              { id: `d`, html: `<bdi dir="ltr">1.5</bdi>`, correct: false }
+            ],
+            hint: `۰.۲۵ یعنی یک‌چهارم؛ کسر دوم را معکوس کن و در سه‌چهارم ضرب کن.`,
+            steps: [
+              `اعشار را به کسر تبدیل می‌کنیم: <bdi dir="ltr">0.25 = ${fracHTML(25, 100)}</bdi>`,
+              `تقسیم را به ضرب در معکوس تبدیل می‌کنیم: <bdi dir="ltr">${fracHTML(3, 4)} × ${fracHTML(100, 25)}</bdi>`,
+              `حاصل: <bdi dir="ltr">${fracHTML(300, 100)} = 3</bdi>`
+            ]
+          },
+          {
+            mode: `fraction`,
+            prompt: `حاصل تقسیم زیر را به ساده‌ترین شکل کسری بنویس:`,
+            expr: [{ type: `dec`, v: `0.5` }, { type: `op`, v: `÷` }, { type: `frac`, n: 3, d: 4 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            answerNum: 2,
+            answerDen: 3,
+            hint: `۰.۵ را یک‌دوم بنویس و در معکوس سه‌چهارم (یعنی چهارسوم) ضرب کن.`,
+            steps: [
+              `تبدیل به کسر: <bdi dir="ltr">0.5 = ${fracHTML(1, 2)}</bdi>`,
+              `تبدیل تقسیم به ضرب در معکوس: <bdi dir="ltr">${fracHTML(1, 2)} × ${fracHTML(4, 3)} = ${fracHTML(4, 6)}</bdi>`,
+              `ساده‌سازی بر ۲: <bdi dir="ltr">${fracHTML(2, 3)}</bdi>`
+            ]
+          },
+          {
+            mode: `choice`,
+            prompt: `حاصل تقسیم زیر کدام عدد است؟`,
+            expr: [{ type: `dec`, v: `0.8` }, { type: `op`, v: `÷` }, { type: `frac`, n: 2, d: 5 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: fracHTML(8, 25), correct: false },
+              { id: `b`, html: `<bdi dir="ltr">2</bdi>`, correct: true },
+              { id: `c`, html: `<bdi dir="ltr">4</bdi>`, correct: false },
+              { id: `d`, html: `<bdi dir="ltr">0.5</bdi>`, correct: false }
+            ],
+            hint: `۰.۸ برابر با چهارپنجم است. در چهارپنجم چند تا دوپنجم وجود دارد؟`,
+            steps: [
+              `تبدیل اعشار به کسر: <bdi dir="ltr">0.8 = ${fracHTML(4, 5)}</bdi>`,
+              `ضرب در معکوس کسر دوم: <bdi dir="ltr">${fracHTML(4, 5)} × ${fracHTML(5, 2)} = ${fracHTML(20, 10)} = 2</bdi>`
+            ]
+          },
+          {
+            mode: `fraction`,
+            prompt: `حاصل تقسیم زیر را به ساده‌ترین کسر (بزرگ‌تر از واحد) بنویس:`,
+            expr: [{ type: `frac`, n: 2, d: 3 }, { type: `op`, v: `÷` }, { type: `dec`, v: `0.4` }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            answerNum: 5,
+            answerDen: 3,
+            hint: `۰.۴ همان دوپنجم است؛ معکوس آن پنج‌دوم می‌شود.`,
+            steps: [
+              `تبدیل به کسر: <bdi dir="ltr">0.4 = ${fracHTML(4, 10)} = ${fracHTML(2, 5)}</bdi>`,
+              `ضرب در معکوس: <bdi dir="ltr">${fracHTML(2, 3)} × ${fracHTML(5, 2)} = ${fracHTML(10, 6)}</bdi>`,
+              `ساده‌سازی بر ۲: <bdi dir="ltr">${fracHTML(5, 3)}</bdi>`
+            ]
+          },
+          {
+            mode: `choice`,
+            prompt: `مسئله! ۰.۷۵ یک پیتزا باقی مانده است. اگر آن را به برش‌های یک‌هشتم تقسیم کنیم، چند برش داریم؟`,
+            expr: [{ type: `dec`, v: `0.75` }, { type: `op`, v: `÷` }, { type: `frac`, n: 1, d: 8 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: `۴ برش`, correct: false },
+              { id: `b`, html: `۶ برش`, correct: true },
+              { id: `c`, html: `۸ برش`, correct: false },
+              { id: `d`, html: `۳ برش`, correct: false }
+            ],
+            hint: `۰.۷۵ برابر سه‌چهارم است؛ آن را در معکوس یک‌هشتم (یعنی ۸) ضرب کن.`,
+            steps: [
+              `تبدیل به کسر: <bdi dir="ltr">0.75 = ${fracHTML(3, 4)}</bdi>`,
+              `ضرب در معکوس: <bdi dir="ltr">${fracHTML(3, 4)} × ${fracHTML(8, 1)} = ${fracHTML(24, 4)} = 6</bdi> برش`
+            ]
+          }
+        ]
+      },
+      {
+        id: `boss`,
+        title: `مرحله ۶: نبرد قهرمانان`,
+        subtitle: `عبارت‌های ترکیبی و مسائل پرچالش پایه ششم`,
+        badge: `چالش نهایی`,
+        tip: `در عبارت‌های ترکیبی اولویت با پرانتز، سپس ضرب و تقسیم و در پایان جمع و تفریق است. همیشه در آخر کسرها را ساده کن!`,
+        questions: [
+          {
+            mode: `choice`,
+            prompt: `با رعایت ترتیب عملیات، حاصل عبارت زیر به صورت اعشاری کدام است؟`,
+            expr: [{ type: `dec`, v: `0.5` }, { type: `op`, v: `+` }, { type: `dec`, v: `0.25` }, { type: `op`, v: `×` }, { type: `frac`, n: 2, d: 5 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: `<bdi dir="ltr">0.3</bdi>`, correct: false },
+              { id: `b`, html: `<bdi dir="ltr">0.6</bdi>`, correct: true },
+              { id: `c`, html: `<bdi dir="ltr">0.8</bdi>`, correct: false },
+              { id: `d`, html: `<bdi dir="ltr">0.75</bdi>`, correct: false }
+            ],
+            hint: `اول ضرب را انجام بده! دوپنجم برابر با ۰.۴ است.`,
+            steps: [
+              `ابتدا ضرب را محاسبه می‌کنیم: <bdi dir="ltr">0.25 × ${fracHTML(2, 5)} = 0.25 × 0.4 = 0.1</bdi>`,
+              `حالا جمع می‌کنیم: <bdi dir="ltr">0.5 + 0.1 = 0.6</bdi>`
+            ]
+          },
+          {
+            mode: `decimal`,
+            prompt: `حاصل عبارت پرانتزدار زیر چند است؟`,
+            expr: [{ type: `op`, v: `(` }, { type: `frac`, n: 3, d: 4 }, { type: `op`, v: `+` }, { type: `dec`, v: `0.25` }, { type: `op`, v: `) ÷` }, { type: `dec`, v: `0.5` }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            answerDec: 2,
+            hint: `داخل پرانتز برابر ۱ می‌شود؛ حالا ۱ تقسیم بر ۰.۵ چند می‌شود؟`,
+            steps: [
+              `داخل پرانتز: <bdi dir="ltr">${fracHTML(3, 4)} + 0.25 = 0.75 + 0.25 = 1</bdi>`,
+              `تقسیم: <bdi dir="ltr">1 ÷ 0.5 = 1 ÷ ${fracHTML(1, 2)} = 1 × 2 = 2</bdi>`
+            ]
+          },
+          {
+            mode: `choice`,
+            prompt: `مسئله! مریم نیم لیتر آبمیوه و ۰.۷۵ لیتر آب را در پارچ ریخت. روی هم چند لیتر نوشیدنی دارد؟`,
+            expr: [{ type: `frac`, n: 1, d: 2 }, { type: `op`, v: `+` }, { type: `dec`, v: `0.75` }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            choices: [
+              { id: `a`, html: `<bdi dir="ltr">1.25</bdi> لیتر`, correct: true },
+              { id: `b`, html: `<bdi dir="ltr">1.5</bdi> لیتر`, correct: false },
+              { id: `c`, html: `<bdi dir="ltr">0.95</bdi> لیتر`, correct: false },
+              { id: `d`, html: `<bdi dir="ltr">1.05</bdi> لیتر`, correct: false }
+            ],
+            hint: `یک‌دوم برابر با ۰.۵ لیتر است.`,
+            steps: [
+              `تبدیل کسر به اعشار: <bdi dir="ltr">${fracHTML(1, 2)} = 0.5</bdi>`,
+              `جمع دو مقدار: <bdi dir="ltr">0.50 + 0.75 = 1.25</bdi> لیتر`
+            ]
+          },
+          {
+            mode: `fraction`,
+            prompt: `حاصل عبارت زیر را به ساده‌ترین کسر بنویس:`,
+            expr: [{ type: `op`, v: `(` }, { type: `dec`, v: `0.6` }, { type: `op`, v: `×` }, { type: `frac`, n: 5, d: 3 }, { type: `op`, v: `) -` }, { type: `frac`, n: 1, d: 4 }, { type: `op`, v: `=` }, { type: `op`, v: `?` }],
+            answerNum: 3,
+            answerDen: 4,
+            hint: `داخل پرانتز ۰.۶ یعنی سه‌پنجم در پنج‌سوم ضرب می‌شود که برابر ۱ است!`,
+            steps: [
+              `داخل پرانتز: <bdi dir="ltr">${fracHTML(3, 5)} × ${fracHTML(5, 3)} = ${fracHTML(15, 15)} = 1</bdi>`,
+              `تفریق: <bdi dir="ltr">1 - ${fracHTML(1, 4)} = ${fracHTML(4, 4)} - ${fracHTML(1, 4)} = ${fracHTML(3, 4)}</bdi>`
+            ]
+          },
+          {
+            mode: `choice`,
+            prompt: `دوئل قهرمانان! حاصل کدام عبارت بزرگ‌تر است؟`,
+            expr: [{ type: `frac`, n: 3, d: 4 }, { type: `op`, v: `÷` }, { type: `dec`, v: `0.5` }, { type: `op`, v: `  یا  ` }, { type: `dec`, v: `0.8` }, { type: `op`, v: `×` }, { type: `frac`, n: 5, d: 2 }],
+            choices: [
+              { id: `a`, html: `<bdi dir="ltr">${fracHTML(3, 4)} ÷ 0.5</bdi>`, correct: false },
+              { id: `b`, html: `<bdi dir="ltr">0.8 × ${fracHTML(5, 2)}</bdi>`, correct: true },
+              { id: `c`, html: `هر دو مساوی هستند`, correct: false },
+              { id: `d`, html: `قابل مقایسه نیستند`, correct: false }
+            ],
+            hint: `هر دو عبارت را جداگانه حساب کن و با هم مقایسه کن.`,
+            steps: [
+              `عبارت اول: <bdi dir="ltr">${fracHTML(3, 4)} ÷ ${fracHTML(1, 2)} = ${fracHTML(3, 4)} × 2 = ${fracHTML(6, 4)} = 1.5</bdi>`,
+              `عبارت دوم: <bdi dir="ltr">${fracHTML(4, 5)} × ${fracHTML(5, 2)} = ${fracHTML(20, 10)} = 2</bdi>`,
+              `چون <bdi dir="ltr">2 &gt; 1.5</bdi> پس عبارت دوم بزرگ‌تر است.`
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. APPLICATION STATE & NOTEBOOKLM SHIM PERSISTENCE
+    // =========================================================================
+    let appState = {
+      student: null, // { firstName, lastName, classNum }
+      score: 0,
+      bestStreak: 0,
+      currentStreak: 0,
+      stageStars: {}, // { stageId: 0..3 }
+      audioOn: false
+    };
+
+    let selectedLoginClass = null;
+    let activeStageIdx = 0;
+    let activeQuestionIdx = 0;
+    let stageCorrectCount = 0;
+    let stagePointsEarned = 0;
+    let questionAnswered = false;
+
+    // Interactive Paper Lab state
+    let labDenom = 4;
+    let labNum = 3;
+
+    async function persistState() {
+      appState.audioOn = isAudioOn;
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence error gracefully
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. SCREEN NAVIGATION & RENDERING
+    // =========================================================================
+    function showOnlyScreen(screenId) {
+      [`screen-login`, `screen-hub`, `screen-game`, `screen-summary`].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === screenId) {
+          el.classList.remove(`hidden`);
+        } else {
+          el.classList.add(`hidden`);
+        }
+      });
+    }
+
+    function showLoginScreen() {
+      playSfx(`click`);
+      const hud = document.getElementById(`student-hud`);
+      const switchBtn = document.getElementById(`btn-switch-student`);
+      if (hud) hud.classList.add(`hidden`);
+      if (switchBtn) switchBtn.classList.add(`hidden`);
+      if (appState.student) {
+        const fn = document.getElementById(`input-first-name`);
+        const ln = document.getElementById(`input-last-name`);
+        if (fn) fn.value = appState.student.firstName || ``;
+        if (ln) ln.value = appState.student.lastName || ``;
+        selectedLoginClass = appState.student.classNum || null;
+        renderClassGrid();
+      }
+      showOnlyScreen(`screen-login`);
+    }
+
+    function renderClassGrid() {
+      const grid = document.getElementById(`class-grid`);
+      const tag = document.getElementById(`selected-class-tag`);
+      if (!grid) return;
+      let html = ``;
+      for (let i = 1; i <= 32; i++) {
+        const colorIdx = (i - 1) % 5;
+        const isSel = selectedLoginClass === i ? ` selected` : ``;
+        html += `<button type="button" class="class-btn c-${colorIdx}${isSel}" onclick="selectClassNumber(${i})" aria-pressed="${selectedLoginClass === i ? `true` : `false`}">${toPersianDigits(i)}</button>`;
+      }
+      grid.innerHTML = html;
+      if (tag) {
+        tag.textContent = selectedLoginClass
+          ? `شماره کلاسی انتخاب‌شده: ${toPersianDigits(selectedLoginClass)}`
+          : `شماره کلاسی انتخاب نشده`;
+      }
+    }
+
+    function selectClassNumber(num) {
+      playSfx(`click`);
+      selectedLoginClass = num;
+      renderClassGrid();
+      const fb = document.getElementById(`login-feedback`);
+      if (fb) fb.classList.remove(`show`);
+    }
+
+    function submitLogin() {
+      const fnInput = document.getElementById(`input-first-name`);
+      const lnInput = document.getElementById(`input-last-name`);
+      const fb = document.getElementById(`login-feedback`);
+      const firstName = fnInput ? fnInput.value.trim() : ``;
+      const lastName = lnInput ? lnInput.value.trim() : ``;
+
+      if (!firstName || !lastName) {
+        if (fb) {
+          fb.textContent = `لطفاً نام و نام خانوادگی خود را کامل وارد کنید.`;
+          fb.className = `inline-feedback error show`;
+        }
+        return;
+      }
+      if (!selectedLoginClass) {
+        if (fb) {
+          fb.textContent = `لطفاً شماره کلاسی خود (۱ تا ۳۲) را از دکمه‌های رنگی انتخاب کنید.`;
+          fb.className = `inline-feedback error show`;
+        }
+        return;
+      }
+
+      if (fb) fb.classList.remove(`show`);
+      appState.student = {
+        firstName: firstName,
+        lastName: lastName,
+        classNum: selectedLoginClass
+      };
+
+      // Gently activate soft background music on login if not manually muted before
+      if (!isAudioOn) {
+        isAudioOn = true;
+        ensureAudioCtx();
+        startBackgroundMusic();
+        updateSoundButtonUI();
+      }
+      playSfx(`correct`);
+      persistState();
+      enterHub();
+    }
+
+    function updateHUD() {
+      if (!appState.student) return;
+      const hud = document.getElementById(`student-hud`);
+      const switchBtn = document.getElementById(`btn-switch-student`);
+      if (hud) hud.classList.remove(`hidden`);
+      if (switchBtn) switchBtn.classList.remove(`hidden`);
+
+      const cPill = document.getElementById(`hud-class-num`);
+      const nameEl = document.getElementById(`hud-full-name`);
+      const subEl = document.getElementById(`hud-subtitle`);
+      const starsEl = document.getElementById(`hud-stars`);
+      const scoreEl = document.getElementById(`hud-score`);
+      const streakEl = document.getElementById(`hud-streak`);
+
+      const totalStars = Object.values(appState.stageStars).reduce(function(acc, v) {
+        return acc + (Number(v) || 0);
+      }, 0);
+
+      if (cPill) cPill.textContent = toPersianDigits(appState.student.classNum);
+      if (nameEl) nameEl.textContent = `${appState.student.firstName} ${appState.student.lastName}`;
+      if (subEl) subEl.textContent = `شماره کلاسی ${toPersianDigits(appState.student.classNum)} • پایه ششم`;
+      if (starsEl) starsEl.textContent = toPersianDigits(totalStars);
+      if (scoreEl) scoreEl.textContent = toPersianDigits(appState.score);
+      if (streakEl) streakEl.textContent = toPersianDigits(appState.bestStreak);
+    }
+
+    function renderStageHub() {
+      const grid = document.getElementById(`stage-grid`);
+      if (!grid) return;
+      grid.innerHTML = STAGES.map(function(st, idx) {
+        const earned = Number(appState.stageStars[st.id] || 0);
+        let starsHtml = ``;
+        for (let s = 1; s <= 3; s++) {
+          starsHtml += `<span class="star-dot${s <= earned ? ` earned` : ``}" aria-hidden="true">★</span>`;
+        }
+        return `
+          <article class="stage-card theme-${idx}">
+            <div>
+              <div class="stage-top">
+                <span class="stage-badge">${st.badge}</span>
+                <div class="stars-row" aria-label="${toPersianDigits(earned)} از ۳ ستاره">${starsHtml}</div>
+              </div>
+              <h3 class="section-title" style="margin-top:var(--space-md);">${st.title}</h3>
+              <p class="stage-desc">${st.subtitle}</p>
+            </div>
+            <div class="stage-footer">
+              <span style="font-size:var(--label-size); font-weight:700; color:var(--on-surface-variant);">۵ سوال + راه‌حل گام‌به‌گام</span>
+              <button type="button" class="btn btn-primary" onclick="startStage(${idx})">
+                <span>${earned > 0 ? `بازی دوباره` : `شروع مرحله`}</span>
+                <i data-lucide="play" aria-hidden="true" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join(``);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function enterHub() {
+      updateHUD();
+      renderStageHub();
+      renderLab();
+      showOnlyScreen(`screen-hub`);
+    }
+
+    function backToHub() {
+      playSfx(`click`);
+      enterHub();
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE PAPER LAB (100-GRID VISUALIZER)
+    // =========================================================================
+    function setLabDenom(d) {
+      playSfx(`click`);
+      labDenom = d;
+      if (labNum > labDenom) labNum = labDenom;
+      const slider = document.getElementById(`lab-num-slider`);
+      if (slider) {
+        slider.max = String(labDenom);
+        slider.value = String(labNum);
+      }
+      const chips = document.querySelectorAll(`#lab-denom-chips .chip-btn`);
+      chips.forEach(function(btn) {
+        const val = normalizeLatinNumberStr(btn.textContent);
+        if (Number(val) === d) btn.classList.add(`active`);
+        else btn.classList.remove(`active`);
+      });
+      renderLab();
+    }
+
+    function setLabNum(val) {
+      labNum = Math.max(1, Math.min(labDenom, Number(val) || 1));
+      renderLab();
+    }
+
+    function stepLabNum(delta) {
+      playSfx(`click`);
+      setLabNum(labNum + delta);
+      const slider = document.getElementById(`lab-num-slider`);
+      if (slider) slider.value = String(labNum);
+    }
+
+    function renderLab() {
+      const grid = document.getElementById(`hundred-grid`);
+      const lbl = document.getElementById(`lab-num-label`);
+      const readout = document.getElementById(`lab-readout`);
+      if (lbl) lbl.textContent = toPersianDigits(labNum);
+
+      const decimalVal = labNum / labDenom;
+      const filledCount = Math.round(decimalVal * 100);
+
+      if (grid) {
+        let cells = ``;
+        for (let i = 0; i < 100; i++) {
+          cells += `<div class="grid-cell${i < filledCount ? ` filled` : ``}"></div>`;
+        }
+        grid.innerHTML = cells;
+      }
+
+      if (readout) {
+        const multMap = { 2: [5, 10], 4: [25, 100], 5: [2, 10], 8: [125, 1000], 10: [1, 10], 20: [5, 100], 25: [4, 100] };
+        const info = multMap[labDenom] || [1, labDenom];
+        const eqNum = labNum * info[0];
+        const eqDen = info[1];
+        const decStr = Number(decimalVal.toFixed(3));
+        readout.innerHTML = `
+          <div style="direction:ltr; display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap; justify-content:center;">
+            ${fracHTML(labNum, labDenom)}
+            <span class="op-sym">=</span>
+            ${info[0] > 1 ? `${fracHTML(eqNum, eqDen)} <span class="op-sym">=</span>` : ``}
+            <span class="dec-num">${decStr}</span>
+          </div>
+          <span style="font-size:var(--label-size); color:var(--on-surface-variant);">
+            (${toPersianDigits(filledCount)} خانه از ۱۰۰ خانه رنگی است)
+          </span>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // 7. GAMEPLAY ENGINE & STEP-BY-STEP SOLUTIONS
+    // =========================================================================
+    function startStage(stageIdx) {
+      playSfx(`click`);
+      activeStageIdx = stageIdx;
+      activeQuestionIdx = 0;
+      stageCorrectCount = 0;
+      stagePointsEarned = 0;
+      showOnlyScreen(`screen-game`);
+      renderCurrentQuestion();
+    }
+
+    function replayCurrentStage() {
+      startStage(activeStageIdx);
+    }
+
+    function renderCurrentQuestion() {
+      const stage = STAGES[activeStageIdx];
+      const q = stage.questions[activeQuestionIdx];
+      questionAnswered = false;
+
+      const badge = document.getElementById(`game-stage-badge`);
+      const counter = document.getElementById(`game-q-counter`);
+      const fill = document.getElementById(`game-progress-fill`);
+      const tip = document.getElementById(`game-stage-tip`);
+      const prompt = document.getElementById(`game-question-prompt`);
+      const expr = document.getElementById(`game-math-expr`);
+
+      if (badge) badge.textContent = stage.title;
+      if (counter) counter.textContent = `سوال ${toPersianDigits(activeQuestionIdx + 1)} از ${toPersianDigits(stage.questions.length)}`;
+      if (fill) fill.style.width = `${Math.round((activeQuestionIdx / stage.questions.length) * 100)}%`;
+      if (tip) tip.textContent = stage.tip;
+      if (prompt) prompt.textContent = q.prompt;
+      if (expr) expr.innerHTML = mathHTML(q.expr);
+
+      // Reset panels
+      const choiceBox = document.getElementById(`mode-choice`);
+      const fracBox = document.getElementById(`mode-fraction-input`);
+      const decBox = document.getElementById(`mode-decimal-input`);
+      const diag = document.getElementById(`input-diagnostic`);
+      const hintDrawer = document.getElementById(`hint-drawer`);
+      const solPanel = document.getElementById(`solution-panel`);
+      const hintBtn = document.getElementById(`btn-hint`);
+
+      if (choiceBox) choiceBox.classList.add(`hidden`);
+      if (fracBox) fracBox.classList.add(`hidden`);
+      if (decBox) decBox.classList.add(`hidden`);
+      if (diag) diag.classList.remove(`show`);
+      if (hintDrawer) {
+        hintDrawer.classList.remove(`show`);
+        hintDrawer.textContent = q.hint;
+      }
+      if (solPanel) solPanel.classList.remove(`show`, `is-correct`, `is-wrong`);
+      if (hintBtn) hintBtn.disabled = false;
+
+      if (q.mode === `choice` && choiceBox) {
+        choiceBox.classList.remove(`hidden`);
+        choiceBox.innerHTML = q.choices.map(function(ch) {
+          return `<button type="button" class="choice-card" data-cid="${ch.id}" onclick="selectChoice('${ch.id}')">${ch.html}</button>`;
+        }).join(``);
+      } else if (q.mode === `fraction` && fracBox) {
+        fracBox.classList.remove(`hidden`);
+        const nIn = document.getElementById(`ans-frac-num`);
+        const dIn = document.getElementById(`ans-frac-den`);
+        const subBtn = document.getElementById(`btn-submit-frac`);
+        if (nIn) { nIn.value = ``; nIn.disabled = false; }
+        if (dIn) { dIn.value = ``; dIn.disabled = false; }
+        if (subBtn) subBtn.disabled = false;
+      } else if (q.mode === `decimal` && decBox) {
+        decBox.classList.remove(`hidden`);
+        const decIn = document.getElementById(`ans-dec-val`);
+        const subBtn = document.getElementById(`btn-submit-dec`);
+        if (decIn) { decIn.value = ``; decIn.disabled = false; }
+        if (subBtn) subBtn.disabled = false;
+      }
+
+      const nextBtn = document.getElementById(`btn-next-question`);
+      if (nextBtn) {
+        const span = nextBtn.querySelector(`span`);
+        if (span) {
+          span.textContent = activeQuestionIdx + 1 >= stage.questions.length ? `مشاهده نتیجه مرحله` : `سوال بعدی`;
+        }
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleHint() {
+      playSfx(`click`);
+      const drawer = document.getElementById(`hint-drawer`);
+      if (drawer) drawer.classList.toggle(`show`);
+    }
+
+    function selectChoice(choiceId) {
+      if (questionAnswered) return;
+      const stage = STAGES[activeStageIdx];
+      const q = stage.questions[activeQuestionIdx];
+      const picked = q.choices.find(function(c) { return c.id === choiceId; });
+      if (!picked) return;
+
+      const btns = document.querySelectorAll(`#mode-choice .choice-card`);
+      btns.forEach(function(b) {
+        b.disabled = true;
+        const cid = b.getAttribute(`data-cid`);
+        const item = q.choices.find(function(c) { return c.id === cid; });
+        if (item && item.correct) b.classList.add(`correct`);
+        else if (cid === choiceId && !picked.correct) b.classList.add(`wrong`);
+      });
+
+      finalizeQuestion(picked.correct);
+    }
+
+    function submitFractionAnswer() {
+      if (questionAnswered) return;
+      const stage = STAGES[activeStageIdx];
+      const q = stage.questions[activeQuestionIdx];
+      const nIn = document.getElementById(`ans-frac-num`);
+      const dIn = document.getElementById(`ans-frac-den`);
+      const diag = document.getElementById(`input-diagnostic`);
+
+      const nVal = parseInt(normalizeLatinNumberStr(nIn ? nIn.value : ``), 10);
+      const dVal = parseInt(normalizeLatinNumberStr(dIn ? dIn.value : ``), 10);
+
+      if (isNaN(nVal) || isNaN(dVal) || dVal === 0) {
+        if (diag) {
+          diag.textContent = `لطفاً هر دو عدد صورت و مخرج (مخرج غیر از صفر) را وارد کنید.`;
+          diag.className = `inline-feedback warning show`;
+        }
+        return;
+      }
+
+      // Diagnostic check: equivalent but unsimplified fraction!
+      if (nVal * q.answerDen === q.answerNum * dVal && gcd(nVal, dVal) > 1 && !(nVal === q.answerNum && dVal === q.answerDen)) {
+        playSfx(`click`);
+        if (diag) {
+          diag.textContent = `مقدار کسر درست است، اما هنوز ساده‌ترین شکل نیست! صورت و مخرج را بر ${toPersianDigits(gcd(nVal, dVal))} تقسیم کن.`;
+          diag.className = `inline-feedback warning show`;
+        }
+        return;
+      }
+
+      if (diag) diag.classList.remove(`show`);
+      if (nIn) nIn.disabled = true;
+      if (dIn) dIn.disabled = true;
+      const subBtn = document.getElementById(`btn-submit-frac`);
+      if (subBtn) subBtn.disabled = true;
+
+      const isCorrect = (nVal === q.answerNum && dVal === q.answerDen);
+      finalizeQuestion(isCorrect);
+    }
+
+    function submitDecimalAnswer() {
+      if (questionAnswered) return;
+      const stage = STAGES[activeStageIdx];
+      const q = stage.questions[activeQuestionIdx];
+      const decIn = document.getElementById(`ans-dec-val`);
+      const diag = document.getElementById(`input-diagnostic`);
+
+      const raw = normalizeLatinNumberStr(decIn ? decIn.value : ``);
+      const val = parseFloat(raw);
+
+      if (raw === `` || isNaN(val)) {
+        if (diag) {
+          diag.textContent = `لطفاً یک عدد اعشاری معتبر (مثل 0.35) وارد کنید.`;
+          diag.className = `inline-feedback warning show`;
+        }
+        return;
+      }
+
+      // Specific pedagogical trap alert before locking in, if applicable
+      if (q.trapDec !== undefined && Math.abs(val - q.trapDec) < 0.0001 && decIn && !decIn.dataset.warned) {
+        decIn.dataset.warned = `true`;
+        playSfx(`click`);
+        if (diag) {
+          diag.textContent = q.trapMsg;
+          diag.className = `inline-feedback warning show`;
+        }
+        return;
+      }
+
+      if (diag) diag.classList.remove(`show`);
+      if (decIn) {
+        decIn.disabled = true;
+        delete decIn.dataset.warned;
+      }
+      const subBtn = document.getElementById(`btn-submit-dec`);
+      if (subBtn) subBtn.disabled = true;
+
+      const isCorrect = Math.abs(val - q.answerDec) < 0.0001;
+      finalizeQuestion(isCorrect);
+    }
+
+    function finalizeQuestion(isCorrect) {
+      questionAnswered = true;
+      const stage = STAGES[activeStageIdx];
+      const q = stage.questions[activeQuestionIdx];
+      const solPanel = document.getElementById(`solution-panel`);
+      const verdictEl = document.getElementById(`solution-verdict`);
+      const stepsEl = document.getElementById(`solution-steps`);
+      const hintBtn = document.getElementById(`btn-hint`);
+      const fill = document.getElementById(`game-progress-fill`);
+
+      if (hintBtn) hintBtn.disabled = true;
+      if (fill) fill.style.width = `${Math.round(((activeQuestionIdx + 1) / stage.questions.length) * 100)}%`;
+
+      if (isCorrect) {
+        playSfx(`correct`);
+        stageCorrectCount++;
+        appState.currentStreak++;
+        if (appState.currentStreak > appState.bestStreak) {
+          appState.bestStreak = appState.currentStreak;
+        }
+        const pts = 20 + Math.min(appState.currentStreak * 5, 25);
+        stagePointsEarned += pts;
+        appState.score += pts;
+        if (verdictEl) verdictEl.textContent = `آفرین! پاسخ کاملاً درست است (+${toPersianDigits(pts)} امتیاز)`;
+        if (solPanel) {
+          solPanel.classList.add(`show`, `is-correct`);
+          solPanel.classList.remove(`is-wrong`);
+        }
+      } else {
+        playSfx(`wrong`);
+        appState.currentStreak = 0;
+        if (verdictEl) verdictEl.textContent = `اشکالی ندارد! راه‌حل گام‌به‌گام را ببین و یاد بگیر:`;
+        if (solPanel) {
+          solPanel.classList.add(`show`, `is-wrong`);
+          solPanel.classList.remove(`is-correct`);
+        }
+      }
+
+      if (stepsEl) {
+        stepsEl.innerHTML = q.steps.map(function(st, i) {
+          return `
+            <li class="step-item">
+              <span class="step-num-badge">${toPersianDigits(i + 1)}</span>
+              <span>${st}</span>
+            </li>
+          `;
+        }).join(``);
+      }
+
+      updateHUD();
+      persistState();
+    }
+
+    function nextQuestion() {
+      playSfx(`click`);
+      const stage = STAGES[activeStageIdx];
+      if (activeQuestionIdx + 1 < stage.questions.length) {
+        activeQuestionIdx++;
+        renderCurrentQuestion();
+      } else {
+        finishStage();
+      }
+    }
+
+    function finishStage() {
+      const stage = STAGES[activeStageIdx];
+      const total = stage.questions.length;
+      let stars = 0;
+      if (stageCorrectCount === total) stars = 3;
+      else if (stageCorrectCount >= 3) stars = 2;
+      else if (stageCorrectCount >= 1) stars = 1;
+
+      const prev = Number(appState.stageStars[stage.id] || 0);
+      if (stars > prev) {
+        appState.stageStars[stage.id] = stars;
+      }
+
+      playSfx(`win`);
+      updateHUD();
+      persistState();
+
+      const titleEl = document.getElementById(`summary-title`);
+      const subEl = document.getElementById(`summary-subtitle`);
+      const starsEl = document.getElementById(`summary-stars`);
+      const corrEl = document.getElementById(`summary-correct-pill`);
+      const ptsEl = document.getElementById(`summary-points-pill`);
+
+      if (titleEl) {
+        titleEl.textContent = stars === 3 ? `فوق‌العاده بود قهرمان!` : stars >= 2 ? `خیلی خوب بود!` : `تلاش خوبی بود!`;
+      }
+      if (subEl) {
+        subEl.textContent = `${stage.title} با ${toPersianDigits(stageCorrectCount)} پاسخ درست از ${toPersianDigits(total)} سوال به پایان رسید.`;
+      }
+      if (starsEl) {
+        let sHtml = ``;
+        for (let i = 1; i <= 3; i++) {
+          sHtml += `<span class="big-star${i <= stars ? ` earned` : ``}" aria-hidden="true">★</span>`;
+        }
+        starsEl.innerHTML = sHtml;
+      }
+      if (corrEl) corrEl.textContent = `پاسخ درست: ${toPersianDigits(stageCorrectCount)} از ${toPersianDigits(total)}`;
+      if (ptsEl) ptsEl.textContent = `امتیاز این مرحله: +${toPersianDigits(stagePointsEarned)}`;
+
+      showOnlyScreen(`screen-summary`);
+    }
+
+    // =========================================================================
+    // 8. APP INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      renderClassGrid();
+      renderLab();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              student: saved.student || null,
+              score: Number(saved.score || 0),
+              bestStreak: Number(saved.bestStreak || 0),
+              currentStreak: Number(saved.currentStreak || 0),
+              stageStars: saved.stageStars || {},
+              audioOn: Boolean(saved.audioOn)
+            };
+          }
+        } catch (e) {
+          // Proceed with fresh state
+        }
+      }
+
+      updateSoundButtonUI();
+
+      if (appState.student && appState.student.firstName && appState.student.classNum) {
+        enterHub();
+      } else {
+        showOnlyScreen(`screen-login`);
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
