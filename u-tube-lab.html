@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آزمایشگاه لوله U شکل | فیزیک دهم</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:linear-gradient(160deg,#ffe8f3,#e5f4ff 45%,#fff6d8);color:#2b2350;line-height:1.9;min-height:100vh;padding:12px}
+.wrap{max-width:960px;margin:auto}
+header{background:linear-gradient(120deg,#7b2ff7,#f72585,#ff8c42);color:#fff;border-radius:24px;padding:18px;text-align:center;box-shadow:0 10px 30px #f7258540}
+h1{font-size:clamp(1.4rem,6vw,2.2rem)}
+h2{font-size:1.15rem;margin-bottom:8px;color:#7b2ff7}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0;position:sticky;top:6px;z-index:5}
+button{font:inherit;border:0;border-radius:14px;padding:8px 12px;cursor:pointer;background:#fff;color:#2b2350;font-weight:700;box-shadow:0 3px 10px #0001}
+button.on,.go{background:linear-gradient(120deg,#06b6a4,#2196f3);color:#fff}
+section{display:none}section.on{display:block}
+.card{background:#fff;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 6px 20px #2b235012}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+svg{width:100%;height:auto;display:block;direction:ltr}
+label{display:block;font-weight:700;margin-top:8px}
+label b{float:left;color:#f72585}
+input[type=range]{width:100%;accent-color:#f72585;height:30px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:.85rem;background:#f1eaff;padding:4px 10px}
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pt{border-radius:14px;padding:8px;text-align:center;background:#fff4e0;border:2px solid #ffb703}
+.pt.ab{background:#e3fbf4;border-color:#06b6a4}
+.pt b{display:block;font-size:1.15rem;direction:ltr}
+.f{direction:ltr;text-align:center;background:#f4f0ff;border-radius:12px;padding:8px;margin:6px 0;font-weight:700;overflow-x:auto}
+.msg{border-radius:14px;padding:10px;margin-top:8px;background:#e8f5ff;font-weight:700}
+.tip{border-right:8px solid var(--c)}
+input.ans{font:inherit;width:100%;padding:8px 12px;border:2px solid #7b2ff7;border-radius:12px;margin:8px 0;text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.opt{display:block;width:100%;text-align:right;margin:6px 0;background:#f4f0ff}
+.opt.ok{background:#b9f6ca}.opt.no{background:#ffc9d6}
+.dot{cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>🧪 آزمایشگاه لوله U شکل</h1><p>فیزیک دهم • فشار و چگالی در مایعات<br>دبیرستان دخترانه رشد</p></header>
+<nav>
+<button class="on" data-t="lab">🔬 آزمایش</button><button data-t="learn">💡 نکته‌ها</button><button data-t="solve">✏️ مسئله</button><button data-t="quiz">🏆 آزمون</button>
+</nav>
+
+<section id="lab" class="on">
+<div class="grid">
+<div class="card">
+<svg id="tube" viewBox="0 0 360 500" role="img" aria-label="لوله U شکل با دو مایع"></svg>
+<p style="text-align:center;font-size:.85rem">👆 روی نقطه‌های A ،B ،C ،D بزنید تا محاسبه فشارشان را ببینید.</p>
+<div class="msg" id="calc"></div>
+</div>
+<div>
+<div class="card">
+<h2>🎛️ پارامترها را تغییر دهید</h2>
+<label>چگالی مایع بالا ρ₁ <b id="v_r1"></b></label><input type="range" id="r1" min="600" max="1000" step="10" value="800">
+<div class="chips" data-for="r1"><button data-v="790">الکل</button><button data-v="800">نفت</button><button data-v="920">روغن</button><button data-v="1000">آب</button></div>
+<label>چگالی مایع پایین ρ₂ <b id="v_r2"></b></label><input type="range" id="r2" min="1000" max="13600" step="100" value="1000">
+<div class="chips" data-for="r2"><button data-v="1000">آب</button><button data-v="1300">گلیسیرین</button><button data-v="13600">جیوه</button></div>
+<label>ارتفاع مایع ۱ بالای خط تراز h₁ <b id="v_h1"></b></label><input type="range" id="h1" min="5" max="40" step="0.5" value="25">
+<label>ارتفاع C و D بالای خط تراز h <b id="v_h"></b></label><input type="range" id="h" min="0" max="40" step="1" value="10">
+<label>فشار هوا P₀ <b id="v_p0"></b></label><input type="range" id="p0" min="75" max="102" step="1" value="100">
+</div>
+<div class="card">
+<h2>📟 فشارسنج زنده (kPa)</h2>
+<div class="pts" id="meters"></div>
+<div class="f" id="eq"></div>
+<div class="msg" id="say"></div>
+</div>
+</div>
+</div>
+<div class="card"><h2>🎯 مأموریت‌های کشف</h2>
+<p>۱) ρ₂ را جیوه کنید. ارتفاع h₂ چه می‌شود؟ چرا؟</p>
+<p>۲) ρ₁ و ρ₂ را هر دو ۱۰۰۰ کنید. سطح دو شاخه و فشار C و D را مقایسه کنید.</p>
+<p>۳) P₀ را تغییر دهید. آیا ارتفاع‌ها عوض می‌شوند؟</p>
+<p>۴) h را زیاد کنید تا نقطه D از آب بیرون برود. فشار D چقدر است؟</p>
+</div>
+</section>
+
+<section id="learn">
+<div class="card tip" style="--c:#06b6a4"><h2>۱. هم‌فشاری در نقاط هم‌تراز</h2><p>در یک مایعِ <b>ساکن و پیوسته</b> (به‌هم‌متصل)، نقاط هم‌تراز هم‌فشارند.</p><div class="f">P<sub>A</sub> = P<sub>B</sub></div></div>
+<div class="card tip" style="--c:#f72585"><h2>۲. انتخاب خط تراز</h2><p>خط تراز را از <b>مرز جدایی دو مایع</b> رسم کنید؛ طوری که زیر آن فقط یک نوع مایع باشد. سپس فشار دو طرف را برابر بگذارید:</p><div class="f">P₀ + ρ₁gh₁ = P₀ + ρ₂gh₂</div><div class="f">ρ₁h₁ = ρ₂h₂</div></div>
+<div class="card tip" style="--c:#ff8c42"><h2>۳. چگالی و جای مایع</h2><p>مایع چگال‌تر پایین قرار می‌گیرد (ρ₂ &gt; ρ₁) و ستون آن بالای خط تراز <b>کوتاه‌تر</b> است.</p></div>
+<div class="card tip" style="--c:#7b2ff7"><h2>۴. نقاط هم‌تراز در دو مایع متفاوت</h2><p>C و D هم‌ترازند ولی هم‌فشار نیستند. از A و B به اندازه h بالا برویم، در مایع سبک‌تر فشار <b>کمتر افت می‌کند</b>:</p><div class="f">P<sub>C</sub> = P<sub>A</sub> − ρ₁gh</div><div class="f">P<sub>D</sub> = P<sub>B</sub> − ρ₂gh</div><div class="f">P<sub>C</sub> − P<sub>D</sub> = (ρ₂ − ρ₁)gh &gt; 0</div><p>⚠️ دقت: فقط «بلندتر بودن ستون بالای سر» دلیل بیشتر بودن فشار نیست؛ چگالی مایع هم مهم است (ρgh).</p></div>
+<div class="card tip" style="--c:#2196f3"><h2>۵. نکته طلایی کنکوری</h2><p>اگر قطر دو شاخه یکسان باشد و مایع ۱ را روی مایع ۲ بریزیم، سطح مایع ۲ در یک طرف x پایین می‌رود و در طرف دیگر x بالا می‌آید:</p><div class="f">h₂ = 2x</div></div>
+</section>
+
+<section id="solve">
+<div class="card"><h2>🧩 روش چهار قدمی</h2><p>① خط تراز را از مرز دو مایع بکشید. ② ارتفاع هر ستون را از خط تراز اندازه بگیرید. ③ فشار دو طرف را برابر بگذارید. ④ حل کنید و جواب را بررسی کنید: مایع چگال‌تر ستون کوتاه‌تر دارد.</p></div>
+<div class="card">
+<h2>✏️ تمرین بی‌پایان <span id="score"></span></h2>
+<p id="q"></p>
+<input class="ans" id="ans" inputmode="decimal" placeholder="جواب عددی را بنویسید">
+<div class="row"><button class="go" id="check">بررسی ✔</button><button id="hint">راهنمایی 💡</button><button id="sol">حل گام‌به‌گام</button><button id="show">نمایش در آزمایشگاه 🔬</button><button id="next">سؤال بعد ⏭</button></div>
+<div id="fb"></div>
+</div>
+</section>
+
+<section id="quiz"><div id="qz"></div><div class="msg" id="qres"></div><button class="go" id="again">شروع دوباره 🔁</button></section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fa=(n,d=2)=>Number(n).toLocaleString('fa-IR',{maximumFractionDigits:d,useGrouping:false});
+const g=10;let sel='A';
+function state(){
+ const v={};['r1','r2','h1','h','p0'].forEach(k=>v[k]=+$(k).value);
+ v.h=Math.min(v.h,v.h1);
+ v.h2=v.r1*v.h1/v.r2;
+ v.PA=v.p0*1000+v.r1*g*v.h1/100;
+ v.PC=v.PA-v.r1*g*v.h/100;
+ v.air=v.h>v.h2+1e-9;
+ v.PD=v.air?v.p0*1000:v.PA-v.r2*g*v.h/100;
+ return v;
+}
+const kp=p=>fa(p/1000,2);
+function color(r){return r>=13000?'#9aa5b5':r>1000?'#b45cff':'#2196f3'}
+function draw(){
+ $('h').max=$('h1').value;
+ const v=state(),s=5.4,yi=280+v.h2/2*s,yl=yi-v.h1*s,yr=yi-v.h2*s,yc=yi-v.h*s;
+ const c1=v.r1>=1000?'#4cc9f0':v.r1>=900?'#ffc300':v.r1>795?'#ff8c42':'#ff5c9d',c2=color(v.r2);
+ const txt=(x,y,t,c='#2b2350',z=15,a='middle')=>`<text x="${x}" y="${y}" fill="${c}" font-size="${z}" font-weight="700" text-anchor="${a}" font-family="Vazirmatn,Tahoma">${t}</text>`;
+ const line=(y,c)=>`<line x1="50" x2="310" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2" stroke-dasharray="6 5"/>`;
+ const dot=(n,x,y,lx)=>`<g class="dot" data-p="${n}"><circle cx="${x}" cy="${y}" r="20" fill="transparent"/><circle cx="${x}" cy="${y}" r="${sel==n?10:7}" fill="#f72585" stroke="#fff" stroke-width="3"/>${txt(lx,y+5,n)}</g>`;
+ const dim=(x,a,b,t,c)=>`<path d="M${x-5} ${a}h10M${x} ${a}V${b}M${x-5} ${b}h10" stroke="${c}" stroke-width="2" fill="none"/>${txt(x,a-8,t,c,14)}`;
+ $('tube').innerHTML=
+ // liquid 2: from left interface, round the bend, to right surface
+ `<path d="M80 ${yi} H140 V400 A40 40 0 0 0 220 400 V${yr} H280 V400 A100 85 0 0 1 80 400 Z" fill="${c2}" opacity=".85"/>
+ <rect x="80" y="${yl}" width="60" height="${yi-yl}" fill="${c1}" opacity=".85"/>
+ <path d="M80 25V400A100 85 0 0 0 280 400V25 M140 25V400A40 40 0 0 0 220 400V25" fill="none" stroke="#6b6f9c" stroke-width="4" stroke-linecap="round"/>`+
+ line(yi,'#06b6a4')+(v.h>0?line(yc,'#ff8c00'):'')+
+ txt(110,18,'P₀ ↓')+txt(250,18,'P₀ ↓')+
+ txt(110,yl+24,'ρ₁','#2b2350',20)+txt(180,478,'ρ₂','#fff',20)+
+ dim(62,yl,yi,'h₁','#d6336c')+dim(298,yr,yi,'h₂','#1565c0')+
+ txt(180,yi+18,'خط تراز','#047d70',13)+
+ dot('A',98,yi,40)+dot('B',262,yi,324)+
+ (v.h>0?dot('C',122,yc,40)+dot('D',238,yc,324):'');
+ document.querySelectorAll('.dot').forEach(e=>e.onclick=()=>{sel=e.dataset.p;draw()});
+ $('v_r1').textContent=fa(v.r1)+' kg/m³';$('v_r2').textContent=fa(v.r2)+' kg/m³';
+ $('v_h1').textContent=fa(v.h1)+' cm';$('v_h').textContent=fa(v.h)+' cm';$('v_p0').textContent=fa(v.p0)+' kPa';
+ $('meters').innerHTML=[['A',v.PA,'ab'],['B',v.PA,'ab'],['C',v.PC,''],['D',v.PD,'']].map(a=>`<div class="pt ${a[2]}">نقطه ${a[0]}<b>${kp(a[1])}</b></div>`).join('');
+ $('eq').innerHTML=`ρ₁h₁ = ρ₂h₂<br>${fa(v.r1)} × ${fa(v.h1)} = ${fa(v.r2)} × h₂<br>h₂ = ${fa(v.h2)} cm`;
+ $('say').textContent=v.h==0?'C و D روی خط تراز و همان A و B هستند: هم‌فشار ✅':v.r1==v.r2?'دو چگالی برابرند؛ مثل یک مایع است: h₁ = h₂ و P_C = P_D ✅':v.air?'نقطه D بالاتر از سطح مایع است و در هوا قرار دارد: P_D = P₀ (از فشار ستون هوا صرف‌نظر شده).':`P_C بیشتر از P_D است. اختلاف: ${fa(v.PC-v.PD,0)} پاسکال`;
+ const m={A:`P_A = P₀ + ρ₁gh₁ = ${fa(v.p0*1000,0)} + ${fa(v.r1)}×۱۰×${fa(v.h1/100)} = ${fa(v.PA,0)} Pa`,
+ B:`P_B = P₀ + ρ₂gh₂ = ${fa(v.p0*1000,0)} + ${fa(v.r2)}×۱۰×${fa(v.h2/100,4)} = ${fa(v.PA,0)} Pa`,
+ C:`P_C = P_A − ρ₁gh = ${fa(v.PA,0)} − ${fa(v.r1)}×۱۰×${fa(v.h/100)} = ${fa(v.PC,0)} Pa`,
+ D:v.air?`D در هواست: P_D = P₀ = ${fa(v.PD,0)} Pa`:`P_D = P_B − ρ₂gh = ${fa(v.PA,0)} − ${fa(v.r2)}×۱۰×${fa(v.h/100)} = ${fa(v.PD,0)} Pa`};
+ $('calc').innerHTML=`<bdi dir="ltr">${m[sel]||m.A}</bdi>`;
+}
+['r1','r2','h1','h','p0'].forEach(k=>$(k).oninput=draw);
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{$(b.parentNode.dataset.for).value=b.dataset.v;draw()});
+function tab(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==t));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+
+/* practice */
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+let P,done,right=0,total=0,last=-1;
+function make(){
+ const r1=800,h2=pick([8,12,16,20,24]),h1=h2*1000/r1,x=pick([3,4,5,6]);
+ const list=[
+ ()=>({q:`روی آب (ρ=۱۰۰۰) نفت (ρ=۸۰۰) به ارتفاع ${fa(h1)} cm ریخته‌ایم. ارتفاع آب بالای خط تراز در شاخه دیگر چند cm است؟`,a:h2,hint:'ρ₁h₁ = ρ₂h₂',sol:[`۸۰۰ × ${fa(h1)} = ۱۰۰۰ × h₂`,`h₂ = ${fa(h2)} cm`],lab:{r1,r2:1000,h1}}),
+ ()=>({q:`در لوله U شکل، ستون آب ${fa(h2)} cm و ستون مایع مجهول ${fa(h1)} cm بالای خط تراز است. چگالی مایع مجهول چند kg/m³ است؟`,a:800,hint:'ستون بلندتر یعنی چگالی کمتر',sol:[`ρ × ${fa(h1)} = ۱۰۰۰ × ${fa(h2)}`,'ρ = ۸۰۰ kg/m³'],lab:{r1,r2:1000,h1}}),
+ ()=>({q:`ستون نفت (ρ=۸۰۰) به ارتفاع ${fa(h1)} cm روی آب است. فشار پیمانه‌ای در خط تراز چند پاسکال است؟ (g=۱۰)`,a:r1*g*h1/100,hint:'P − P₀ = ρgh ؛ ارتفاع را به متر تبدیل کنید',sol:[`۸۰۰ × ۱۰ × ${fa(h1/100)} = ${fa(r1*g*h1/100)} Pa`],lab:{r1,r2:1000,h1}}),
+ ()=>({q:`دو شاخه هم‌قطرند و ابتدا فقط آب دارند. در یک شاخه نفت می‌ریزیم تا آب در شاخه دیگر ${fa(x)} cm نسبت به حالت اول بالا بیاید. ارتفاع ستون نفت چند cm است؟`,a:2*x*1000/800,hint:'اختلاف سطح آب دو شاخه ۲x است',sol:[`h₂ = 2x = ${fa(2*x)} cm`,`۸۰۰ × h₁ = ۱۰۰۰ × ${fa(2*x)}`,`h₁ = ${fa(2.5*x)} cm`],lab:{r1,r2:1000,h1:2.5*x}}),
+ ()=>{const h=pick([3,5,8]);return{q:`نفت (ρ=۸۰۰) روی آب است و ستون نفت ${fa(h1)} cm ارتفاع دارد. C (در نفت) و D (در آب) هر دو ${fa(h)} cm بالای خط تراز هستند. P_C − P_D چند پاسکال است؟ (g=۱۰)`,a:200*g*h/100,hint:'P_C − P_D = (ρ₂ − ρ₁)gh',sol:[`(۱۰۰۰ − ۸۰۰) × ۱۰ × ${fa(h/100)} = ${fa(200*g*h/100)} Pa`],lab:{r1,r2:1000,h1,h}}}];
+ let i;do{i=Math.floor(Math.random()*list.length)}while(i==last);last=i;
+ P=list[i]();done=false;$('q').textContent=P.q;$('ans').value='';$('fb').innerHTML='';
+}
+const toNum=s=>{s=s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫\/,]/g,'.').trim();return s?Number(s):NaN};
+const say=h=>$('fb').innerHTML=h;
+const score=()=>$('score').textContent=`⭐ ${fa(right)} از ${fa(total)}`;
+$('check').onclick=()=>{const n=toNum($('ans').value);if(isNaN(n))return say('<div class="msg">یک عدد بنویسید.</div>');
+ const ok=Math.abs(n-P.a)<.01;if(!done){total++;if(ok)right++;done=true;score()}
+ say(`<div class="msg">${ok?'🎉 آفرین! درست است.':'🤔 هنوز نه. راهنمایی را ببینید و دوباره امتحان کنید.'}</div>`)};
+$('hint').onclick=()=>say(`<div class="msg">💡 ${P.hint}</div>`);
+$('sol').onclick=()=>{if(!done){total++;done=true;score()}say(P.sol.map((s,i)=>`<div class="msg">گام ${fa(i+1)}: <bdi>${s}</bdi></div>`).join(''))};
+$('show').onclick=()=>{for(const k in P.lab)$(k).max&&($(k).value=P.lab[k]);$('h').max=$('h1').value;if(P.lab.h)$('h').value=P.lab.h;draw();tab('lab')};
+$('next').onclick=make;
+
+/* quiz: first option is correct */
+const Q=[
+['شرط هم‌فشار بودن دو نقطه هم‌تراز چیست؟',['در یک مایع ساکن و پیوسته باشند','در یک لوله باشند','چگالی زیادی داشته باشند'],'مسیر بین دو نقطه باید فقط از همان مایع بگذرد.'],
+['ستون ۳۰ سانتی‌متری مایع ۱ با ستون ۱۵ سانتی‌متری مایع ۲ در تعادل است. کدام درست است؟',['ρ₂ = 2ρ₁','ρ₁ = 2ρ₂','ρ₁ = ρ₂'],'۳۰ρ₁ = ۱۵ρ₂'],
+['با افزایش فشار هوا روی هر دو شاخه باز، اختلاف ارتفاع‌ها:',['تغییر نمی‌کند','زیاد می‌شود','کم می‌شود'],'P₀ از دو طرف معادله حذف می‌شود.'],
+['بالای خط تراز، C در مایع سبک‌تر و D هم‌تراز آن در مایع سنگین‌تر است. کدام درست است؟',['P_C > P_D','P_C < P_D','P_C = P_D'],'از خط تراز که بالا برویم، فشار در مایع سنگین‌تر بیشتر افت می‌کند.'],
+['اگر سطح مقطع لوله‌ها دو برابر شود (با همان ارتفاع ستون مایع ۱)، ارتفاع h₂:',['تغییر نمی‌کند','نصف می‌شود','دو برابر می‌شود'],'فشار به ρ و h بستگی دارد، نه سطح مقطع.']];
+let qc=0,qn=0;
+function quiz(){qc=qn=0;$('qres').textContent='به پنج سؤال پاسخ دهید.';$('qz').innerHTML='';
+ Q.forEach((q,i)=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<h2>${fa(i+1)}. ${q[0]}</h2>`;const m=document.createElement('p');
+ const bs=q[1].map((t,j)=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`<bdi>${t}</bdi>`;b.ok=!j;return b}).sort(()=>Math.random()-.5);
+ bs.forEach(b=>{d.append(b);b.onclick=()=>{bs.forEach(x=>{x.disabled=true;if(x.ok)x.classList.add('ok')});if(b.ok)qc++;else b.classList.add('no');qn++;m.textContent='📌 '+q[2];$('qres').textContent=`امتیاز: ${fa(qc)} از ${fa(qn)}`+(qn==5&&qc==5?' 🏆 عالی!':'')}});
+ d.append(m);$('qz').append(d)})}
+$('again').onclick=quiz;
+draw();make();score();quiz();
+</script>
+</body>
+</html>
