@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فلش‌کارت ویژگی‌های فیزیکی مواد</title>
+<style>
+:root{--bg:#fff0f6;--ink:#5a1238;--main:#d6336c;--main2:#a8329e;--soft:#ffc2da;--card:#fff;--mute:#94486d}
+@media (prefers-color-scheme:dark){:root{--bg:#2a0d1d;--ink:#ffe3ef;--card:#43162f;--soft:#8c3a63;--mute:#e7a9c6}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg) radial-gradient(circle,rgba(255,105,170,.18) 2px,transparent 3px) 0 0/28px 28px;color:var(--ink);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.9;display:flex;justify-content:center;padding:16px;min-height:100vh}
+.app{width:100%;max-width:560px}
+h1{font-size:1.4rem;margin:.4em 0}
+.head{background:linear-gradient(135deg,var(--main),var(--main2));color:#fff;border-radius:22px;padding:20px;margin-bottom:14px;text-align:center;box-shadow:0 8px 22px rgba(214,51,108,.3)}
+.head b{display:block;font-size:1.3rem}
+button{font:inherit;cursor:pointer;border:0;border-radius:30px;padding:10px 20px;background:linear-gradient(135deg,var(--main),var(--main2));color:#fff;box-shadow:0 4px 12px rgba(214,51,108,.28)}
+button:active{transform:scale(.97)}
+button.alt{background:var(--card);color:var(--ink);border:2px solid var(--main)}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--main2);outline-offset:3px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;justify-content:center}
+.row.judge button{flex:1}
+.bar{height:10px;background:var(--soft);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff6fae,var(--main2));transition:width .3s}
+.info{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem;margin:6px 0}
+.scene{perspective:1000px;margin:14px 0}
+.card{display:grid;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{grid-area:1/1;min-height:300px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;background:var(--card);padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:3px solid var(--soft);box-shadow:0 10px 26px rgba(214,51,108,.18)}
+.face::before{content:"🌸";font-size:1.8rem}
+.back{transform:rotateY(180deg);border-color:var(--main)}
+.back::before{content:"🎀"}
+.q{font-size:1.2rem;font-weight:700}
+.a{font-size:1.05rem}
+.tag{font-size:.8rem;color:var(--mute);margin-bottom:8px}
+.hint{color:var(--mute);font-size:.85rem;margin-top:12px}
+.res{text-align:center;background:var(--card);border-radius:24px;padding:26px;border:3px solid var(--soft)}
+.res .n{font-size:2.4rem;font-weight:700;color:var(--main)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){.card,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="app">
+
+<section id="intro">
+  <div class="head">🌷 دبیر فیزیک 🌷<b>عبدالله حمیدی</b><span>فصل ۲: ویژگی‌های فیزیکی مواد</span></div>
+  <h1>بازی فلش‌کارت 💖</h1>
+  <p>کارت را بخوانید، جواب را در ذهن بگویید، کارت را برگردانید و خودتان را ارزیابی کنید. کارت‌هایی که بلد نبودید دوباره تکرار می‌شوند.</p>
+  <div class="row"><button id="start">شروع بازی ✨</button></div>
+</section>
+
+<section id="game" class="hide">
+  <div class="info"><span id="pos"></span><span id="score"></span></div>
+  <div class="bar"><i id="fill"></i></div>
+  <div class="scene">
+    <div class="card" id="card" role="button" tabindex="0">
+      <div class="face front"><div class="tag" id="tag"></div><div class="q" id="q"></div><div class="hint">برای دیدن پاسخ، کارت را لمس کنید</div></div>
+      <div class="face back"><div class="tag">پاسخ</div><div class="a" id="a"></div></div>
+    </div>
+  </div>
+  <div class="row judge">
+    <button id="know">بلد بودم 💗</button>
+    <button class="alt" id="dont">بلد نبودم 🥺</button>
+  </div>
+</section>
+
+<section id="end" class="hide">
+  <div class="res">
+    <div>🎉 پایان دور بازی 🎉</div>
+    <div class="n" id="final"></div>
+    <p id="msg"></p>
+    <div class="row">
+      <button id="again">تکرار کارت‌های بلد نبودم</button>
+      <button class="alt" id="restart">شروع دوباره همه کارت‌ها</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+const CARDS=[
+["حالت‌های ماده","ماده چیست و از چه ساخته شده است؟","هر چیزی که فضا را اشغال کند (حجم داشته باشد) ماده است. مواد از ذره‌های ریزی به نام اتم یا مولکول ساخته شده‌اند."],
+["حالت‌های ماده","اندازهٔ اتم‌ها و درشت‌مولکول‌ها چقدر است؟","اتم‌ها حدود یک تا چند انگستروم (۱Å = ۱۰⁻¹⁰ m) و برخی درشت‌مولکول‌ها مانند بسپارها (پلیمرها) تا ۱۰۰۰ انگستروم."],
+["حالت‌های ماده","حالت ماده به چه چیزهایی بستگی دارد؟","به چگونگی حرکت ذره‌های سازنده و اندازهٔ نیروی بین آن‌ها."],
+["حالت‌های ماده","حالت چهارم ماده چیست و یک روش تولید آن کدام است؟","پلاسما؛ گرم کردن گاز تا دماهای بسیار بالا، به‌طوری که اتم‌ها به یون‌های مثبت و الکترون تجزیه شوند."],
+["جامد","ویژگی‌های جسم جامد چیست؟","حجم و شکل معینی دارد. ذرات آن به سبب نیروهای الکتریکی کنار هم می‌مانند و اطراف مکان‌های معین، نوسان‌های بسیار کوچک دارند."],
+["جامد","در مدل فنری جامد، چرا جسم شکل و اندازهٔ خود را حفظ می‌کند؟","اگر ذرات از وضعیت تعادل نزدیک‌تر یا دورتر شوند، نیروی کشسانی فنرها آن‌ها را به وضع تعادل برمی‌گرداند."],
+["جامد","جامد بلورین چیست؟ مثال بزنید.","جامدی که از الگوی سه‌بعدی تکرارشونده‌ای از واحدهای منظم ساخته شده است؛ مانند فلزها، نمک‌ها، الماس، یخ و بیشتر مواد معدنی."],
+["جامد","جامد بی‌شکل (آمورف) چیست؟","جامدی که ذراتش در طرح منظمی کنار هم قرار ندارند؛ مانند شیشه."],
+["جامد","سرد کردن آرام و سریع مایع چه تفاوتی دارد؟","آرام: ذرات فرصت دارند منظم شوند و اغلب جامد بلورین تشکیل می‌شود. سریع: فرصت کافی ندارند و جامد بی‌شکل به وجود می‌آید."],
+["مایع","فاصلهٔ ذرات و نظم مولکول‌ها در مایع چگونه است؟","فاصلهٔ ذرات مایع و جامد تقریباً یکسان و حدود یک انگستروم است، اما مایع نظم و تقارن جامد بلورین را ندارد؛ جاری می‌شود و به شکل ظرف درمی‌آید."],
+["مایع","چرا نمک و جوهر در آب پخش می‌شوند؟","به دلیل حرکت‌های نامنظم و کاتوره‌ای (تصادفی) مولکول‌های آب و برخورد آن‌ها با ذرات نمک و جوهر."],
+["خوب است بدانید","بلور مایع چیست و چه کاربردی دارد؟","ماده‌ای با ویژگی‌های فیزیکی بین مایع و بلور جامد؛ در صفحه‌های نمایش بلور مایع (LCD) استفاده می‌شود."],
+["گاز","حرکت مولکول‌های گاز چگونه است؟","گاز شکل مشخصی ندارد و مولکول‌هایش آزادانه و با تندی بسیار زیاد حرکت می‌کنند و به یکدیگر و دیواره‌های ظرف برخورد می‌کنند."],
+["گاز","اندازهٔ مولکول‌های هوا و فاصلهٔ میانگین آن‌ها چقدر است؟","اندازه: ۱ تا ۳ انگستروم. فاصلهٔ میانگین در شرایط معمولی: حدود ۳۵ انگستروم."],
+["پرسش کتاب","چرا پخش در گازها سریع‌تر از مایع‌ها رخ می‌دهد؟","چون فاصلهٔ مولکول‌های گاز بسیار بیشتر است و آزادتر و با برخوردهای کمتر جابه‌جا می‌شوند."],
+["پلاسما","پلاسما از چه اجزایی تشکیل شده است؟ مثال بزنید.","مجموعه‌ای از الکترون‌های آزاد، یون‌ها و اتم‌های خنثی؛ مانند خورشید، آذرخش، شفق قطبی و مادهٔ داخل لامپ مهتابی."],
+["نانو","دمای ذوب طلا در حالت معمولی و در مقیاس نانو چقدر است؟","قطعهٔ معمولی: ۱۰۶۴ درجهٔ سلسیوس. ذرهٔ چند نانومتری: حدود ۴۲۷ درجهٔ سلسیوس."],
+["نانو","نانوذره و نانولایه چه تفاوتی دارند؟","نانوذره در هر سه بُعد در مقیاس نانو است؛ نانولایه فقط ضخامتش در مقیاس نانو است."],
+["نانو","چرا دو سیم آلومینیمی پیچیده‌شده به هم، با وجود لایهٔ اکسید، جریان را عبور می‌دهند؟","لایهٔ آلومینیم اکسید بسیار نازک و از مرتبهٔ نانومتر است و در این مقیاس رسانا می‌شود."],
+["نیروهای مولکولی","وقتی فاصلهٔ مولکول‌های مایع را کم یا کمی زیاد کنیم، چه نیرویی ظاهر می‌شود؟","با کم کردن فاصله: نیروی دافعهٔ بزرگ (مانع تراکم). با کمی دور کردن: نیروی جاذبه."],
+["نیروهای مولکولی","نیروی هم‌چسبی چیست؟","نیروی جاذبه بین مولکول‌های همسان؛ مانند جاذبه بین مولکول‌های آب."],
+["نیروهای مولکولی","کوتاه‌بُرد بودن نیروهای بین مولکولی یعنی چه؟","وقتی فاصلهٔ مولکول‌ها چند برابر فاصلهٔ بین مولکولی شود، این نیروها بسیار کوچک و عملاً صفر می‌شوند."],
+["پرسش کتاب","چرا تکه‌های شیشهٔ شکسته با نزدیک کردن نمی‌چسبند، ولی پس از گرم و نرم شدن می‌چسبند؟","در حالت سرد، بیشتر مولکول‌ها آن‌قدر نزدیک نمی‌شوند که نیروی کوتاه‌بُرد اثر کند. وقتی شیشه نرم شود، مولکول‌ها جابه‌جا و کاملاً به هم نزدیک می‌شوند."],
+["کشش سطحی","کشش سطحی چیست؟","اثری ناشی از نیروهای ربایشی مولکول‌های سطح مایع که باعث می‌شود سطح مایع مانند پوسته‌ای تحت کشش رفتار کند."],
+["کشش سطحی","چند نمونه از کشش سطحی نام ببرید.","نشستن حشره روی آب، شناور ماندن گیرهٔ فلزی، تشکیل حباب آب و صابون و کروی بودن قطره‌های در حال سقوط."],
+["کشش سطحی","چرا قطرهٔ در حال سقوط آزاد تقریباً کروی است؟","سطح قطره می‌خواهد مساحتش کمینه شود و برای حجم معین، کره کمترین مساحت سطح را دارد."],
+["ترشوندگی","نیروی دگرچسبی چیست؟","جاذبهٔ بین مولکول‌های ناهمسان، هنگام تماس دو مادهٔ مختلف."],
+["ترشوندگی","مایع چه زمانی جامد را تر می‌کند و چه زمانی نمی‌کند؟","اگر دگرچسبی از هم‌چسبی مایع بیشتر باشد تر می‌کند (آب روی شیشهٔ تمیز). اگر هم‌چسبی بیشتر باشد تر نمی‌کند (جیوه روی شیشه)."],
+["پرسش کتاب","افزایش دما چه اثری بر هم‌چسبی مایع دارد؟","نیروی هم‌چسبی را کاهش می‌دهد؛ به همین دلیل قطره‌های روغن گرم کوچک‌ترند."],
+["مویینگی","لولهٔ مویین چیست؟","لوله‌ای با قطر داخلی حدود یک دهم میلی‌متر؛ «مویین» یعنی مو مانند."],
+["مویینگی","رفتار آب در لولهٔ مویین شیشه‌ای چگونه است؟","بالاتر از سطح آب ظرف می‌رود، سطحش فرورفته است و هرچه لوله باریک‌تر باشد ارتفاع آب بیشتر است."],
+["مویینگی","رفتار جیوه در لولهٔ مویین شیشه‌ای چگونه است؟","سطح آن پایین‌تر از جیوهٔ ظرف قرار می‌گیرد و برآمده است؛ هرچه لوله باریک‌تر باشد ارتفاع ستون جیوه کمتر است."],
+["مویینگی","علت تفاوت مویینگی آب و جیوه چیست؟","در آب، دگرچسبی با شیشه از هم‌چسبی آب بیشتر است؛ در جیوه، دگرچسبی با شیشه از هم‌چسبی جیوه کمتر است."],
+["مویینگی","چرا در ساختمان‌سازی باید به مویینگی توجه کرد؟","آب از منفذهای مویین دیوار تراوش می‌کند و خسارت می‌زند؛ معمولاً دیوار را با مادهٔ ناتراوا مانند قیر می‌پوشانند."],
+["فشار در شاره‌ها","شارهٔ ساکن به سطح در تماس با خود چگونه نیرو وارد می‌کند؟","نیرویی عمود بر سطح؛ مانند نیرویی که درون استخر روی پردهٔ گوش احساس می‌کنیم."],
+["فشار در شاره‌ها","نیروی وارد از گاز رقیق بر دیوارهٔ ظرف عمدتاً از چیست؟","تقریباً تمام آن ناشی از برخورد مولکول‌های گاز با دیواره است."]
+];
+const $=id=>document.getElementById(id);
+const fa=n=>n.toLocaleString('fa');
+let deck=[],i=0,known=0,missed=[];
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+function show(id){["intro","game","end"].forEach(s=>$(s).classList.toggle("hide",s!==id))}
+function begin(list){deck=shuffle(list);i=0;known=0;missed=[];show("game");render()}
+function render(){
+  const [t,q,a]=deck[i],card=$("card");
+  card.style.transition="none";card.classList.remove("flip");void card.offsetWidth;card.style.transition="";
+  $("tag").textContent=t;$("q").textContent=q;$("a").textContent=a;
+  $("pos").textContent="کارت "+fa(i+1)+" از "+fa(deck.length);
+  $("score").textContent="بلد بودم: "+fa(known);
+  $("fill").style.width=(i/deck.length*100)+"%";
+}
+function flip(){$("card").classList.toggle("flip")}
+function judge(ok){
+  if(ok)known++;else missed.push(deck[i]);
+  i++;
+  if(i<deck.length){render();return}
+  $("final").textContent=fa(known)+" از "+fa(deck.length);
+  $("msg").textContent=missed.length?"آفرین! "+fa(missed.length)+" کارت برای مرور مانده است.":"عالی! همهٔ کارت‌ها را بلد بودید. 👑";
+  $("again").classList.toggle("hide",!missed.length);
+  show("end");
+}
+$("start").onclick=()=>begin(CARDS);
+$("card").onclick=flip;
+$("card").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}};
+$("know").onclick=()=>judge(true);
+$("dont").onclick=()=>judge(false);
+$("again").onclick=()=>begin(missed);
+$("restart").onclick=()=>begin(CARDS);
+</script>
+</body>
+</html>
