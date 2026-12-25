@@ -523,6 +523,120 @@
         border: 1px solid #cbd5e1 !important;
       }
     }
+
+    /* مودال پیش‌نمایش چاپ برای موبایل و مرورگرهای داخلی */
+    .print-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 200;
+    }
+    .print-modal.open {
+      display: flex;
+    }
+    .print-modal__box {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      border-radius: 20px;
+      padding: 14px;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .print-modal__actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .modal-btn {
+      flex: 1;
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+    .modal-btn--primary {
+      background: linear-gradient(90deg, #0f766e, #0284c7);
+      color: #fff;
+    }
+    .modal-btn--close {
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .print-sheet {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+      color: #0f172a;
+    }
+    .print-sheet h3 {
+      text-align: center;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #0f766e;
+    }
+    .print-sheet__meta {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #475569;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+    .print-sheet table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      table-layout: auto;
+    }
+    .print-sheet th, .print-sheet td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      text-align: center;
+      border-radius: 0 !important;
+      background: #fff !important;
+      color: #0f172a !important;
+    }
+    .print-sheet th {
+      background: #f0fdfa !important;
+      font-weight: 800;
+    }
+    .print-sheet__notes {
+      font-size: 0.76rem;
+      color: #334155;
+      line-height: 1.7;
+    }
+    @media print {
+      .app-wrapper, .toast, .print-modal__actions {
+        display: none !important;
+      }
+      .print-modal {
+        position: static !important;
+        display: block !important;
+        background: none !important;
+        padding: 0 !important;
+      }
+      .print-modal__box {
+        max-height: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .print-sheet {
+        border: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -567,8 +681,8 @@
       </div>
 
       <div class="quick-actions">
-        <button type="button" class="action-btn" onclick="window.print()">🖨️ چاپ برنامه</button>
-        <button type="button" class="action-btn" onclick="copySchedule()">📋 کپی متن برنامه</button>
+        <button type="button" class="action-btn" id="btnPrintPreview">🖨️ چاپ / پیش‌نمایش</button>
+        <button type="button" class="action-btn" id="btnCopySchedule">📋 کپی متن برنامه</button>
       </div>
 
       <table>
@@ -608,6 +722,17 @@
         </li>
       </ul>
     </section>
+  </div>
+
+
+  <div id="printModal" class="print-modal" role="dialog" aria-modal="true" aria-label="پیش‌نمایش چاپ برنامه">
+    <div class="print-modal__box">
+      <div class="print-modal__actions">
+        <button type="button" class="modal-btn modal-btn--primary" id="btnTriggerPrint">🖨️ چاپ مستقیم</button>
+        <button type="button" class="modal-btn modal-btn--close" id="btnCloseModal">بستن</button>
+      </div>
+      <div id="printSheet" class="print-sheet"></div>
+    </div>
   </div>
 
   <div id="toast" class="toast">برنامه کپی شد!</div>
@@ -806,7 +931,7 @@
     const toast = document.getElementById('toast');
 
     function toPersianDigits(num) {
-      return String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+      return String(num).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
     }
 
     function getFilteredRows() {
@@ -871,6 +996,65 @@
 
     gradeSelect.addEventListener('change', renderSchedule);
     majorSelect.addEventListener('change', renderSchedule);
+
+
+    function openPrintPreview() {
+      const grade = gradeSelect.value;
+      const majorLabel = majorSelect.value === 'تجربی' ? 'علوم تجربی' : 'علوم انسانی';
+      const rows = getFilteredRows();
+      const rowsHtml = rows.map((r) => `
+        <tr>
+          <td>${r.day} ${r.date}</td>
+          <td>${r.time}</td>
+          <td>${r.subject}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('printSheet').innerHTML = `
+        <h3>برنامه امتحانات نوبت اول (دی ماه) — دبیرستان مشکوة</h3>
+        <div class="print-sheet__meta">سال تحصیلی ۱۴۰۶-۱۴۰۵ • پایه ${grade} • رشته ${majorLabel}</div>
+        <table>
+          <thead>
+            <tr>
+              <th>روز و تاریخ</th>
+              <th>ساعت</th>
+              <th>ماده امتحانی</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div class="print-sheet__notes">
+          <strong>تذکرات مهم:</strong><br/>
+          ۱. با لباس فرم در مدرسه حاضر شوید. &nbsp;|&nbsp;
+          ۲. امتحانات رأس ساعت ۹ صبح برگزار می‌شوند. &nbsp;|&nbsp;
+          ۳. خودکار آبی یا مشکی همراه داشته باشید. &nbsp;|&nbsp;
+          ۴. نیم ساعت قبل در مدرسه حاضر باشید. &nbsp;|&nbsp;
+          ۵. تاخیر بیش از ۱۰ دقیقه ممنوع است.
+        </div>
+      `;
+      document.getElementById('printModal').classList.add('open');
+    }
+
+    function closePrintPreview() {
+      document.getElementById('printModal').classList.remove('open');
+    }
+
+    function triggerPrint() {
+      try {
+        window.print();
+      } catch (e) {
+        copySchedule();
+      }
+    }
+
+
+    document.getElementById('btnPrintPreview').addEventListener('click', openPrintPreview);
+    document.getElementById('btnCopySchedule').addEventListener('click', copySchedule);
+    document.getElementById('btnTriggerPrint').addEventListener('click', triggerPrint);
+    document.getElementById('btnCloseModal').addEventListener('click', closePrintPreview);
+    document.getElementById('printModal').addEventListener('click', function (e) {
+      if (e.target === this) closePrintPreview();
+    });
 
     renderSchedule();
   </script>
