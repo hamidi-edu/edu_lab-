@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>برنامه امتحانات نوبت دی ماه دبیرستان دخترانه رشد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-page: #fff6fa;
+      --pink-main: #ec4899;
+      --pink-soft: #fdf2f8;
+      --purple-main: #8b5cf6;
+      --purple-dark: #5b21b6;
+      --teal-soft: #ccfbf1;
+      --teal-text: #0f766e;
+      --amber-soft: #fef3c7;
+      --amber-text: #b45309;
+      --card-bg: #ffffff;
+      --text-dark: #3b0764;
+      --text-muted: #7c6f8a;
+      --border-color: #f3d1e6;
+      --shadow: 0 8px 24px rgba(236, 72, 153, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 0% 0%, #fbcfe8 0%, transparent 45%),
+        radial-gradient(circle at 100% 10%, #ddd6fe 0%, transparent 45%),
+        radial-gradient(circle at 50% 100%, #fef08a 0%, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .app-wrapper {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 10px 10px 24px;
+    }
+
+    /* هدر فشرده، شاد و دخترانه */
+    header {
+      text-align: center;
+      background: linear-gradient(135deg, #ec4899 0%, #a855f7 55%, #8b5cf6 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 14px 12px 12px;
+      box-shadow: 0 8px 20px rgba(168, 85, 247, 0.25);
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: '✦';
+      position: absolute;
+      top: 8px;
+      left: 14px;
+      font-size: 1.3rem;
+      opacity: 0.45;
+    }
+
+    header::before {
+      content: '✿';
+      position: absolute;
+      bottom: 6px;
+      right: 12px;
+      font-size: 1.3rem;
+      opacity: 0.35;
+    }
+
+    header h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+      letter-spacing: -0.2px;
+    }
+
+    header p.year {
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.22);
+      display: inline-block;
+      padding: 1px 12px;
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+
+    /* یک کارت تک‌خطه با دو منوی کشویی کنار هم */
+    .controls-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+
+    .filters-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .filter-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .filter-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding-right: 3px;
+      white-space: nowrap;
+    }
+
+    .filter-col--grade .filter-label {
+      color: #9d174d;
+    }
+
+    .filter-col--major .filter-label {
+      color: #5b21b6;
+    }
+
+    .select-wrap {
+      position: relative;
+    }
+
+    .select-wrap::after {
+      content: '▾';
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--pink-main);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      background-color: var(--pink-soft);
+      border: 1.5px solid #f5b8d9;
+      border-radius: 12px;
+      padding: 8px 10px 8px 26px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-col--major select {
+      background-color: #f5f3ff;
+      border-color: #c4b5fd;
+      color: #4c1d95;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--purple-main);
+      background-color: #fff;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16);
+    }
+
+    /* کارت جدول برنامه امتحانات */
+    .schedule-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-color);
+      border-radius: 18px;
+      padding: 10px 8px 8px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .schedule-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 0 4px 8px;
+      border-bottom: 1.5px dashed var(--border-color);
+      margin-bottom: 6px;
+    }
+
+    .selected-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-grade {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #9d174d;
+      background: #fce7f3;
+      border: 1px solid #f9a8d4;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-major {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #5b21b6;
+      background: #ede9fe;
+      border: 1px solid #c4b5fd;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .exam-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ec4899, #a855f7);
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    /* جدول بدون نیاز به اسکرول افقی */
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 4px;
+      table-layout: fixed;
+    }
+
+    thead th {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(90deg, #a855f7, #ec4899);
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    thead th:first-child {
+      border-radius: 0 10px 10px 0;
+      width: 40%;
+    }
+
+    thead th:nth-child(2) {
+      width: 22%;
+    }
+
+    thead th:last-child {
+      border-radius: 10px 0 0 10px;
+      width: 38%;
+    }
+
+    tbody tr {
+      background: #fff9fc;
+      transition: transform 0.15s ease;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f5f3ff;
+    }
+
+    tbody td {
+      padding: 7px 4px;
+      font-size: 0.78rem;
+      text-align: center;
+      vertical-align: middle;
+      border-top: 1px solid #f5e6f2;
+      border-bottom: 1px solid #f5e6f2;
+      word-wrap: break-word;
+    }
+
+    tbody td:first-child {
+      border-right: 1px solid #f5e6f2;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.74rem;
+    }
+
+    tbody td:last-child {
+      border-left: 1px solid #f5e6f2;
+      border-radius: 10px 0 0 10px;
+      font-weight: 800;
+      color: #be185d;
+      font-size: 0.8rem;
+    }
+
+    /* تفکیک رنگ روز و تاریخ */
+    .day-text {
+      color: #7e22ce;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .date-text {
+      color: #0284c7;
+      font-weight: 700;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .time-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .time-am {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .time-pm {
+      background: var(--teal-soft);
+      color: var(--teal-text);
+    }
+
+    /* پیام راهنما در حالت خالی */
+    .empty-state {
+      text-align: center;
+      padding: 26px 12px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* باکس تذکرات مهم */
+    .notes-card {
+      background: linear-gradient(135deg, #fff1f2 0%, #faf5ff 100%);
+      border: 1.5px solid #f472b6;
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .notes-card h2 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #be185d;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .notes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .notes-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #4a044e;
+      line-height: 1.55;
+      font-weight: 500;
+    }
+
+    .num-dot {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ec4899, #a855f7);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    @media (min-width: 541px) {
+      .app-wrapper {
+        max-width: 680px;
+        padding: 18px 16px 32px;
+      }
+      header h1 {
+        font-size: 1.35rem;
+      }
+      .filter-label {
+        font-size: 0.8rem;
+      }
+      select {
+        font-size: 0.92rem;
+      }
+      tbody td {
+        padding: 9px 8px;
+        font-size: 0.88rem;
+      }
+      tbody td:first-child,
+      tbody td:last-child {
+        font-size: 0.88rem;
+      }
+      .time-pill {
+        font-size: 0.8rem;
+        padding: 3px 10px;
+      }
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .action-btn {
+      flex: 1;
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 1.5px solid #f5b8d9;
+      background: #fdf2f8;
+      color: #831843;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn:hover {
+      background: #f5f3ff;
+      border-color: #a78bfa;
+      color: #5b21b6;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #8b5cf6;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* مودال پیش‌نمایش چاپ برای موبایل و مرورگرهای داخلی */
+    .print-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 7, 100, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 200;
+    }
+
+    .print-modal.open {
+      display: flex;
+    }
+
+    .print-modal__box {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      border-radius: 20px;
+      padding: 14px;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .print-modal__actions {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .modal-btn {
+      flex: 1;
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .modal-btn--primary {
+      background: linear-gradient(90deg, #ec4899, #8b5cf6);
+      color: #fff;
+    }
+
+    .modal-btn--close {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+
+    .print-hint {
+      font-size: 0.74rem;
+      color: #6b21a8;
+      background: #fdf2f8;
+      border: 1px solid #f3d1e6;
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      text-align: center;
+      font-weight: 600;
+    }
+    @media print {
+      .print-hint { display: none !important; }
+    }
+
+    .print-sheet {
+      border: 1.5px solid #f3d1e6;
+      border-radius: 14px;
+      padding: 14px;
+      background: #fff;
+      color: #3b0764;
+    }
+
+    .print-sheet h3 {
+      text-align: center;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #831843;
+    }
+
+    .print-sheet__meta {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b21a8;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #f3d1e6;
+    }
+
+    .print-sheet table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 10px;
+      table-layout: auto;
+    }
+
+    .print-sheet th, .print-sheet td {
+      border: 1px solid #e9d5ff;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      text-align: center;
+      border-radius: 0 !important;
+      background: #fff !important;
+      color: #1f2937 !important;
+    }
+
+    .print-sheet th {
+      background: #fdf2f8 !important;
+      font-weight: 800;
+      color: #831843 !important;
+    }
+
+    .print-sheet__notes {
+      font-size: 0.76rem;
+      color: #4a044e;
+      line-height: 1.7;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    @media print {
+      html, body {
+        background: #fff !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .app-wrapper, .toast, .print-modal__actions {
+        display: none !important;
+      }
+      .print-modal {
+        position: static !important;
+        display: block !important;
+        background: none !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+        inset: auto !important;
+      }
+      .print-modal__box {
+        max-width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+      }
+  
+    .print-hint {
+      font-size: 0.74rem;
+      color: #6b21a8;
+      background: #fdf2f8;
+      border: 1px solid #f3d1e6;
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      text-align: center;
+      font-weight: 600;
+    }
+    @media print {
+      .print-hint { display: none !important; }
+    }
+
+    .print-sheet {
+        border: 1px solid #d1d5db !important;
+        border-radius: 0 !important;
+        padding: 10px !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="app-wrapper">
+    <header>
+      <h1>برنامه امتحانات نوبت دی ماه دبیرستان دخترانه رشد</h1>
+      <p class="year">سال تحصیلی ۱۴۰۶- ۱۴۰۵</p>
+    </header>
+
+    <section class="controls-card" aria-label="انتخاب پایه و رشته تحصیلی">
+      <div class="filters-row">
+        <div class="filter-col filter-col--grade">
+          <label class="filter-label" for="gradeSelect">🌸 پایه تحصیلی را انتخاب کنید:</label>
+          <div class="select-wrap">
+            <select id="gradeSelect" aria-label="پایه تحصیلی را انتخاب کنید:">
+              <option value="" disabled>پایه تحصیلی را انتخاب کنید:</option>
+              <option value="دهم" selected>دهم</option>
+              <option value="یازدهم">یازدهم</option>
+              <option value="دوازدهم">دوازدهم</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-col filter-col--major">
+          <label class="filter-label" for="majorSelect">🎀 رشته تحصیلی را انتخاب کنید:</label>
+          <div class="select-wrap">
+            <select id="majorSelect" aria-label="رشته تحصیلی را انتخاب کنید:">
+              <option value="" disabled>رشته تحصیلی را انتخاب کنید:</option>
+              <option value="علوم انسانی" selected>علوم انسانی</option>
+              <option value="علوم تجربی">علوم تجربی</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="schedule-card">
+      <div id="emptyState" class="empty-state" style="display: none;">
+        لطفاً پایه و رشته تحصیلی خود را از بالا انتخاب کنید 🌸
+      </div>
+
+      <div id="tableWrapper">
+        <div class="schedule-header">
+          <div id="selectedBadges" class="selected-badges"></div>
+          <span id="examCount" class="exam-count"></span>
+        </div>
+
+        <div class="quick-actions">
+          <button type="button" class="action-btn" id="btnPrintPreview">🖨️ چاپ / پیش‌نمایش</button>
+          <button type="button" class="action-btn" id="btnCopySchedule">📋 کپی متن برنامه</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>روز و تاریخ</th>
+              <th>ساعت</th>
+              <th>ماده امتحانی</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <section class="notes-card" aria-label="تذکرات مهم">
+      <h2>💖 تذکرات مهم</h2>
+      <ul class="notes-list">
+        <li>
+          <span class="num-dot">۱</span>
+          <span>با لباس فرم در مدرسه حاضر شوید.</span>
+        </li>
+        <li>
+          <span class="num-dot">۲</span>
+          <span>امتحانات نوبت صبح ساعت ۸ و امتحانات نوبت بعد از ظهر ساعت ۱۴ برگزار خواهند شد.</span>
+        </li>
+        <li>
+          <span class="num-dot">۳</span>
+          <span>از خودکارهای آبی و یا مشکی برای نوشتن پاسخ سئوالات استفاده کنید.</span>
+        </li>
+        <li>
+          <span class="num-dot">۴</span>
+          <span>نیم ساعت قبل از شروع امتحانات، در مدرسه حضور داشته باشید.</span>
+        </li>
+        <li>
+          <span class="num-dot">۵</span>
+          <span>با تاخیر بیشتر از ۱۰ دقیقه اجازه ورود به جلسه امتحان داده نمی‌شود.</span>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+
+  <div id="printModal" class="print-modal" role="dialog" aria-modal="true" aria-label="پیش‌نمایش چاپ برنامه">
+    <div class="print-modal__box">
+      <div class="print-modal__actions">
+        <button type="button" class="modal-btn modal-btn--primary" id="btnTriggerPrint">🖨️ انتخاب چاپگر / PDF</button>
+        <button type="button" class="modal-btn modal-btn--close" id="btnCloseModal">بستن</button>
+      </div>
+      <p class="print-hint" id="printHint">در پنجره چاپ، مقصد را روی <strong>Save as PDF</strong> یا <strong>چاپگر</strong> بگذارید.</p>
+      <div id="printSheet" class="print-sheet"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">برنامه کپی شد!</div>
+
+  <script>
+    const examSchedule = [
+      {
+        day: 'دوشنبه',
+        date: '۱۴۰۵/۱۰/۰۷',
+        time: '۱۴:۰۰',
+        period: 'pm',
+        subjects: {
+          'دهم_علوم انسانی': 'زبان خارجه',
+          'دهم_علوم تجربی': 'زبان خارجه',
+          'یازدهم_علوم انسانی': 'زبان خارجه',
+          'یازدهم_علوم تجربی': 'زبان خارجه',
+          'دوازدهم_علوم انسانی': 'زبان خارجه',
+          'دوازدهم_علوم تجربی': 'زبان خارجه'
+        }
+      },
+      {
+        day: 'چهارشنبه',
+        date: '۱۴۰۵/۱۰/۰۹',
+        time: '۱۴:۰۰',
+        period: 'pm',
+        subjects: {
+          'دهم_علوم انسانی': 'نگارش',
+          'دهم_علوم تجربی': 'نگارش',
+          'یازدهم_علوم انسانی': 'نگارش',
+          'یازدهم_علوم تجربی': 'نگارش',
+          'دوازدهم_علوم انسانی': 'نگارش',
+          'دوازدهم_علوم تجربی': 'نگارش'
+        }
+      },
+      {
+        day: 'پنج‌شنبه',
+        date: '۱۴۰۵/۱۰/۱۰',
+        time: '۱۴:۰۰',
+        period: 'pm',
+        subjects: {
+          'دهم_علوم انسانی': 'دین و زندگی',
+          'دهم_علوم تجربی': 'دین و زندگی',
+          'یازدهم_علوم انسانی': 'دین و زندگی',
+          'یازدهم_علوم تجربی': 'دین و زندگی',
+          'دوازدهم_علوم انسانی': 'دین و زندگی',
+          'دوازدهم_علوم تجربی': 'دین و زندگی'
+        }
+      },
+      {
+        day: 'شنبه',
+        date: '۱۴۰۵/۱۰/۱۲',
+        time: '۰۸:۰۰',
+        period: 'am',
+        subjects: {
+          'دهم_علوم انسانی': 'فارسی',
+          'دهم_علوم تجربی': '—',
+          'یازدهم_علوم انسانی': 'فارسی',
+          'یازدهم_علوم تجربی': 'زمین‌شناسی',
+          'دوازدهم_علوم انسانی': 'فارسی',
+          'دوازدهم_علوم تجربی': '—'
+        }
+      },
+      {
+        day: 'یکشنبه',
+        date: '۱۴۰۵/۱۰/۱۳',
+        time: '۰۸:۰۰',
+        period: 'am',
+        subjects: {
+          'دهم_علوم انسانی': 'آمادگی',
+          'دهم_علوم تجربی': 'آمادگی',
+          'یازدهم_علوم انسانی': 'روان‌شناسی',
+          'یازدهم_علوم تجربی': '—',
+          'دوازدهم_علوم انسانی': 'تحلیل فرهنگی',
+          'دوازدهم_علوم تجربی': '—'
+        }
+      },
+      {
+        day: 'دوشنبه',
+        date: '۱۴۰۵/۱۰/۱۴',
+        time: '۰۸:۰۰',
+        period: 'am',
+        subjects: {
+          'دهم_علوم انسانی': 'جغرافیا',
+          'دهم_علوم تجربی': 'جغرافیا',
+          'یازدهم_علوم انسانی': 'انسان و محیط زیست',
+          'یازدهم_علوم تجربی': 'انسان و محیط زیست',
+          'دوازدهم_علوم انسانی': 'سلامت و بهداشت',
+          'دوازدهم_علوم تجربی': 'سلامت و بهداشت'
+        }
+      },
+      {
+        day: 'پنج‌شنبه',
+        date: '۱۴۰۵/۱۰/۱۷',
+        time: '۰۸:۰۰',
+        period: 'am',
+        subjects: {
+          'دهم_علوم انسانی': 'عربی',
+          'دهم_علوم تجربی': 'عربی',
+          'یازدهم_علوم انسانی': 'عربی',
+          'یازدهم_علوم تجربی': 'عربی',
+          'دوازدهم_علوم انسانی': 'عربی',
+          'دوازدهم_علوم تجربی': 'عربی'
+        }
+      },
+      {
+        day: 'شنبه',
+        date: '۱۴۰۵/۱۰/۱۹',
+        time: '۱۴:۰۰',
+        period: 'pm',
+        subjects: {
+          'دهم_علوم انسانی': 'منطق',
+          'دهم_علوم تجربی': 'فیزیک',
+          'یازدهم_علوم انسانی': 'فلسفه',
+          'یازدهم_علوم تجربی': 'فیزیک',
+          'دوازدهم_علوم انسانی': 'فلسفه',
+          'دوازدهم_علوم تجربی': 'فیزیک'
+        }
+      },
+      {
+        day: 'دوشنبه',
+        date: '۱۴۰۵/۱۰/۲۱',
+        time: '۱۴:۰۰',
+        period: 'pm',
+        subjects: {
+          'دهم_علوم انسانی': 'ریاضی',
+          'دهم_علوم تجربی': 'ریاضی',
+          'یازدهم_علوم انسانی': 'ریاضی',
+          'یازدهم_علوم تجربی': 'ریاضی',
+          'دوازدهم_علوم انسانی': 'ریاضی',
+          'دوازدهم_علوم تجربی': 'ریاضی'
+        }
+      },
+      {
+        day: 'چهارشنبه',
+        date: '۱۴۰۵/۱۰/۲۳',
+        time: '۱۴:۰۰',
+        period: 'pm',
+        subjects: {
+          'دهم_علوم انسانی': 'تاریخ',
+          'دهم_علوم تجربی': '—',
+          'یازدهم_علوم انسانی': 'تاریخ',
+          'یازدهم_علوم تجربی': 'تاریخ',
+          'دوازدهم_علوم انسانی': 'تاریخ',
+          'دوازدهم_علوم تجربی': 'علوم اجتماعی'
+        }
+      },
+      {
+        day: 'شنبه',
+        date: '۱۴۰۵/۱۰/۲۶',
+        time: '۰۸:۰۰',
+        period: 'am',
+        subjects: {
+          'دهم_علوم انسانی': 'جامعه',
+          'دهم_علوم تجربی': 'ادبیات فارسی',
+          'یازدهم_علوم انسانی': 'جامعه',
+          'یازدهم_علوم تجربی': 'ادبیات فارسی',
+          'دوازدهم_علوم انسانی': 'جامعه',
+          'دوازدهم_علوم تجربی': 'ادبیات فارسی'
+        }
+      },
+      {
+        day: 'دوشنبه',
+        date: '۱۴۰۵/۱۰/۲۸',
+        time: '۰۸:۰۰',
+        period: 'am',
+        subjects: {
+          'دهم_علوم انسانی': 'علوم و فنون',
+          'دهم_علوم تجربی': 'زیست‌شناسی',
+          'یازدهم_علوم انسانی': 'علوم و فنون',
+          'یازدهم_علوم تجربی': 'زیست‌شناسی',
+          'دوازدهم_علوم انسانی': 'علوم و فنون',
+          'دوازدهم_علوم تجربی': 'زیست‌شناسی'
+        }
+      },
+      {
+        day: 'چهارشنبه',
+        date: '۱۴۰۵/۱۰/۳۰',
+        time: '۰۸:۰۰',
+        period: 'am',
+        subjects: {
+          'دهم_علوم انسانی': 'اقتصاد',
+          'دهم_علوم تجربی': 'شیمی',
+          'یازدهم_علوم انسانی': 'جغرافیا',
+          'یازدهم_علوم تجربی': 'شیمی',
+          'دوازدهم_علوم انسانی': 'جغرافیا',
+          'دوازدهم_علوم تجربی': 'شیمی'
+        }
+      }
+    ];
+
+    const gradeSelect = document.getElementById('gradeSelect');
+    const majorSelect = document.getElementById('majorSelect');
+    const emptyState = document.getElementById('emptyState');
+    const tableWrapper = document.getElementById('tableWrapper');
+    const scheduleBody = document.getElementById('scheduleBody');
+    const selectedBadges = document.getElementById('selectedBadges');
+    const examCount = document.getElementById('examCount');
+
+    function toPersianDigits(num) {
+      return String(num).replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function getFilteredRows() {
+      const grade = gradeSelect.value;
+      const major = majorSelect.value;
+      if (!grade || !major) return [];
+      const key = `${grade}_${major}`;
+      return examSchedule
+        .map((item) => ({
+          day: item.day,
+          date: item.date,
+          time: item.time,
+          period: item.period,
+          subject: item.subjects[key]
+        }))
+        .filter((row) => row.subject && row.subject.trim() !== '—');
+    }
+
+    function renderSchedule() {
+      const grade = gradeSelect.value;
+      const major = majorSelect.value;
+
+      if (!grade || !major) {
+        emptyState.style.display = 'block';
+        tableWrapper.style.display = 'none';
+        return;
+      }
+
+      const filteredRows = getFilteredRows();
+
+      scheduleBody.innerHTML = '';
+
+      filteredRows.forEach((row) => {
+        const tr = document.createElement('tr');
+        const label = row.period === 'am' ? '۸ صبح' : '۲ عصر';
+        tr.innerHTML = `
+          <td>
+            <span class="day-text">${row.day}</span>
+            <span class="date-text">${row.date}</span>
+          </td>
+          <td><span class="time-pill ${row.period === 'am' ? 'time-am' : 'time-pm'}">${label}</span></td>
+          <td>${row.subject}</td>
+        `;
+        scheduleBody.appendChild(tr);
+      });
+
+      selectedBadges.innerHTML = `
+        <span class="pill-grade">پایه ${grade}</span>
+        <span class="pill-major">${major}</span>
+      `;
+      examCount.textContent = `${toPersianDigits(filteredRows.length)} امتحان`;
+
+      emptyState.style.display = 'none';
+      tableWrapper.style.display = 'block';
+    }
+
+    gradeSelect.addEventListener('change', renderSchedule);
+    majorSelect.addEventListener('change', renderSchedule);
+
+    // نمایش خودکار برنامه هنگام باز شدن صفحه
+
+    function copySchedule() {
+      const grade = gradeSelect.value;
+      const major = majorSelect.value;
+      const rows = getFilteredRows();
+      if (!rows.length) {
+        showToast('ابتدا پایه و رشته را انتخاب کنید');
+        return;
+      }
+      const lines = [
+        'برنامه امتحانات نوبت دی ماه دبیرستان دخترانه رشد (۱۴۰۶-۱۴۰۵)',
+        `پایه ${grade} - رشته ${major}`,
+        '-------------------'
+      ];
+      rows.forEach((r) => {
+        const label = r.period === 'am' ? '۸ صبح' : '۲ عصر';
+        lines.push(`${r.day} ${r.date} | ${label} | ${r.subject}`);
+      });
+      const text = lines.join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('برنامه کپی شد!');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('برنامه کپی شد!');
+      } catch (e) {
+        showToast('امکان کپی خودکار وجود ندارد');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openPrintPreview() {
+      const grade = gradeSelect.value;
+      const major = majorSelect.value;
+      const rows = getFilteredRows();
+      if (!rows.length) {
+        showToast('ابتدا پایه و رشته را انتخاب کنید');
+        return;
+      }
+      const rowsHtml = rows.map((r) => {
+        const label = r.period === 'am' ? '۸ صبح' : '۲ عصر';
+        return `
+          <tr>
+            <td>${r.day} ${r.date}</td>
+            <td>${label}</td>
+            <td>${r.subject}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('printSheet').innerHTML = `
+        <h3>برنامه امتحانات نوبت دی ماه — دبیرستان دخترانه رشد</h3>
+        <div class="print-sheet__meta">سال تحصیلی ۱۴۰۶-۱۴۰۵ • پایه ${grade} • رشته ${major}</div>
+        <table>
+          <thead>
+            <tr>
+              <th>روز و تاریخ</th>
+              <th>ساعت</th>
+              <th>ماده امتحانی</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div class="print-sheet__notes">
+          <strong>تذکرات مهم:</strong><br/>
+          ۱. با لباس فرم در مدرسه حاضر شوید. &nbsp;|&nbsp;
+          ۲. صبح ۸ و بعد از ظهر ۱۴. &nbsp;|&nbsp;
+          ۳. خودکار آبی یا مشکی همراه داشته باشید. &nbsp;|&nbsp;
+          ۴. نیم ساعت قبل در مدرسه حاضر باشید. &nbsp;|&nbsp;
+          ۵. تاخیر بیش از ۱۰ دقیقه ممنوع است.
+        </div>
+      `;
+      document.getElementById('printModal').classList.add('open');
+    }
+
+    function closePrintPreview() {
+      document.getElementById('printModal').classList.remove('open');
+    }
+
+    function triggerPrint() {
+      const modal = document.getElementById('printModal');
+      const wasOpen = modal.classList.contains('open');
+      try {
+        // در برخی مرورگرها اگر مودال باز باشد، بعد از بازگشت از دیالوگ چاپ باید وضعیت حفظ شود
+        window.focus();
+        window.print();
+      } catch (e) {
+        showToast('مرورگر پنجره چاپ را مسدود کرد؛ از گزینه اشتراک‌گذاری یا کپی استفاده کنید.');
+      } finally {
+        if (!wasOpen) {
+          modal.classList.remove('open');
+        }
+      }
+    }
+
+    document.getElementById('btnPrintPreview').addEventListener('click', openPrintPreview);
+    document.getElementById('btnCopySchedule').addEventListener('click', copySchedule);
+    document.getElementById('btnTriggerPrint').addEventListener('click', triggerPrint);
+    document.getElementById('btnCloseModal').addEventListener('click', closePrintPreview);
+    document.getElementById('printModal').addEventListener('click', function (e) {
+      if (e.target === this) closePrintPreview();
+    });
+
+    renderSchedule();
+  </script>
+</body>
+</html>
